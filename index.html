@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="ko" style="--corner-shape: round; --control-spacing: 12px; --cursor-interaction: pointer; --font-mono: ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, menlo, consolas, &quot;Liberation Mono&quot;, monospace; --font-sans: -apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;; --font-size-base: 16px; --font-weight-normal: 400; --radius: 8px; --radius-2xl: 16px; --radius-lg: 8px; --radius-md: 6px; --radius-sm: 4px; --visualize-paint-gutter: 5px;"><head><style>
+:where(html) { background-color: var(--background); }
+:where(body) {
+  margin: 0;
+  color: var(--foreground);
+}
+/* The sandbox expands the viewport by this padding and excludes it from the
+   measured height. Authored body resets must not move content across the frame. */
+html > body {
+  padding: var(--visualize-paint-gutter, 0px) !important;
+}</style>
+<script>globalThis.__codexVisualizationInitialGlobals={"statePersistence":"host","stateModelContext":"untrusted","visualizationStyleVariables":{"--accent":"rgb(232, 243, 254)","--accent-foreground":"rgb(44, 103, 197)","--background":"rgb(252, 252, 252)","--border":"rgba(0, 0, 0, 0.1)","--border-strong":"rgba(0, 0, 0, 0.15)","--card":"color-mix(in oklab, rgb(13, 13, 13) 5%, transparent)","--card-foreground":"rgb(13, 13, 13)","--corner-shape":"round","--control-spacing":"12px","--cursor-interaction":"pointer","--destructive":"rgb(146, 59, 15)","--font-mono":"ui-monospace, SFMono-Regular, \"SF Mono\", menlo, consolas, \"Liberation Mono\", monospace","--font-sans":"-apple-system-body, ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\"","--font-size-base":"16px","--font-weight-normal":"400","--foreground":"rgb(13, 13, 13)","--input":"rgba(0, 0, 0, 0.15)","--muted":"color-mix(in srgb, rgb(13, 13, 13) 10%, transparent)","--muted-foreground":"rgb(143, 143, 143)","--popover":"rgb(255, 255, 255)","--popover-foreground":"rgb(13, 13, 13)","--primary":"rgb(44, 103, 197)","--primary-foreground":"rgb(255, 255, 255)","--radius":"8px","--radius-2xl":"16px","--radius-lg":"8px","--radius-md":"6px","--radius-sm":"4px","--ring":"rgb(1, 105, 204)","--secondary":"rgb(243, 243, 243)","--secondary-foreground":"rgb(13, 13, 13)","--blue":"rgb(2, 133, 255)","--orange":"rgb(251, 106, 34)","--green":"rgb(4, 184, 76)","--red":"rgb(250, 66, 62)","--purple":"rgb(146, 79, 247)","--yellow":"rgb(255, 195, 0)","--visualize-paint-gutter":"5px","--viz-series-1":"rgb(44, 103, 197)","--viz-series-2":"#f2893c","--viz-series-3":"#5ec978","--viz-series-4":"#ea77b0","--viz-series-5":"#9a7aeb","--viz-series-6":"#3db9b0"},"visualizationTheme":"light"};</script>
+<style id="codex-visualization-host-theme" data-visualization-theme="light">
+:root {}
+</style>
+<script>
+(() => {
+  // Host colors are defaults; later authored styles can give the same names
+  // their own meaning (for example, --muted as a chart's label color).
+  const hostStyles = document.getElementById("codex-visualization-host-theme");
+  const hostStyle = hostStyles.sheet.cssRules[0].style;
+  // Typography, geometry and interaction cursors still follow the host.
+  const styleForProperty = (property) =>
+    /^--(?:font-|radius|corner-shape$|control-spacing$|cursor-interaction$|icon-size$|page-content-inline-inset$|page-header-clearance$|visualize-paint-gutter$)/.test(property)
+      ? document.documentElement.style
+      : hostStyle;
+  const initialGlobals =
+    globalThis.__codexVisualizationInitialGlobals ?? globalThis.openai;
+  delete globalThis.__codexVisualizationInitialGlobals;
+  if (initialGlobals?.statePersistence != null) {
+    globalThis.openai ??= {};
+    globalThis.openai.statePersistence = initialGlobals.statePersistence;
+    globalThis.openai.stateModelContext = initialGlobals.stateModelContext ?? "none";
+  }
+  if (!true) {
+    return;
+  }
+  let appliedProperties = [];
+  const applyHostStyleVariables = (styleVariables) => {
+    if (styleVariables == null || typeof styleVariables !== "object") {
+      return;
+    }
+    document.documentElement.toggleAttribute(
+      "data-visualize-page-inline-inset", typeof styleVariables["--page-content-inline-inset"] === "string",
+    );
+    document.documentElement.toggleAttribute(
+      "data-visualize-page-header", typeof styleVariables["--page-header-clearance"] === "string",
+    );
+    document.documentElement.toggleAttribute(
+      "data-visualize-live", typeof styleVariables["--font-line-height-base"] === "string",
+    );
+    for (const property of appliedProperties) {
+      styleForProperty(property).removeProperty(property);
+    }
+    appliedProperties = [];
+    for (const [property, value] of Object.entries(styleVariables)) {
+      if (property.startsWith("--") && typeof value === "string") {
+        styleForProperty(property).setProperty(property, value);
+        appliedProperties.push(property);
+      }
+    }
+  };
+
+  const syncHostStyles = (globals) => {
+    applyHostStyleVariables(globals?.visualizationStyleVariables);
+    if (globals?.visualizationTheme != null) {
+      hostStyles.dataset.visualizationTheme = globals.visualizationTheme;
+    }
+    const sandboxDocument = globalThis.frameElement?.ownerDocument;
+    if (sandboxDocument != null && globals?.visualizationTheme != null) {
+      let colorSchemeMeta = sandboxDocument.querySelector(
+        'meta[name="color-scheme"]',
+      );
+      if (colorSchemeMeta == null) {
+        colorSchemeMeta = sandboxDocument.createElement("meta");
+        colorSchemeMeta.name = "color-scheme";
+        sandboxDocument.head.appendChild(colorSchemeMeta);
+      }
+      colorSchemeMeta.content = globals.visualizationTheme;
+      sandboxDocument.documentElement.style.colorScheme =
+        globals.visualizationTheme;
+      // Paint the host surface behind transparent saved visualization documents.
+      sandboxDocument.documentElement.style.backgroundColor =
+        hostStyle.getPropertyValue("--background");
+    }
+  };
+
+  syncHostStyles(initialGlobals);
+  globalThis.addEventListener("openai:set_globals", (event) => {
+    syncHostStyles(event.detail?.globals);
+  });
+})();
+</script>
+
+
+<script>
+(() => {
+  const reportEnvironmentError = (value) => {
+    const error = value instanceof Error ? value : new Error(String(value));
+    void globalThis.openai
+      .callTool(
+        "__codex_inline_visualization_error__",
+        {
+          message: error.message,
+          name: error.name,
+          stack: error.stack,
+        },
+      )
+      .catch(() => {});
+  };
+  const scriptSourceForRepair = (source) => {
+    if (!source) { return ""; }
+    try {
+      const base = new globalThis.URL("https://visualization.invalid/");
+      const url = new globalThis.URL(source, base);
+      if (url.protocol !== "http:" && url.protocol !== "https:") {
+        return url.protocol;
+      }
+      url.username = "";
+      url.password = "";
+      url.search = "";
+      url.hash = "";
+      if (url.origin === base.origin && !source.startsWith("//")) {
+        return url.pathname;
+      }
+      return url.href;
+    } catch {
+      return "";
+    }
+  };
+
+  globalThis.addEventListener("error", (event) => {
+    if (event.target?.localName === "script") {
+      // A script's own onerror may render a fallback or load an alternative.
+      // Let that handler run; failures it throws still reach the global error path.
+      const handlesError = typeof event.target.onerror === "function";
+      globalThis.queueMicrotask(() => {
+        if (!handlesError && !event.defaultPrevented) {
+          const source = scriptSourceForRepair(
+            event.target.getAttribute("src")?.trim().slice(0, 2048),
+          );
+          const error = new Error(source
+            ? "Visualization script could not be loaded: " + source
+            : "Visualization script could not be loaded");
+          error.name = "VisualizationScriptLoadError";
+          reportEnvironmentError(error);
+        }
+      });
+    } else if (event.target === globalThis) {
+      // The browser defers resize notifications to another frame; no script threw.
+      if (event.error == null && (
+        event.message === "ResizeObserver loop completed with undelivered notifications." ||
+        event.message === "ResizeObserver loop limit exceeded"
+      )) {
+        return;
+      }
+      reportEnvironmentError(event.error ?? event.message);
+    }
+  }, true);
+  globalThis.addEventListener("unhandledrejection", (event) => {
+    reportEnvironmentError(event.reason);
+  });
+})();
+</script>
+<script id="codex-visualization-variants">
+(() => {
+  let previousSnapshot = "[]";
+  let roots = [];
+  const report = () => {
+    roots = Array.from(
+      document.querySelectorAll(".viz-carousel[data-active-variant]"),
+    ).slice(0, 32);
+    const selectedVariants = roots.flatMap((root, carousel) => {
+      const variant = root.dataset.activeVariant;
+      const label = root.getAttribute("aria-label")?.slice(0, 256);
+      return variant ? [{
+        carousel,
+        ...(label == null ? {} : { label }),
+        variant: variant.slice(0, 256),
+      }] : [];
+    });
+    const snapshot = JSON.stringify(selectedVariants);
+    if (snapshot !== previousSnapshot) {
+      previousSnapshot = snapshot;
+      void globalThis.openai.callTool("__codex_visualization_annotations__", {
+        type: "variants",
+        selectedVariants,
+      }).catch(() => {});
+    }
+  };
+  const observer = new MutationObserver((records) => {
+    if (records.some((record) => record.type === "attributes") || roots.some((root) => !root.isConnected)) {
+      report();
+    }
+  });
+  observer.observe(document, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["data-active-variant"],
+  });
+  report();
+  globalThis.addEventListener("pagehide", () => observer.disconnect(), { once: true });
+})();
+</script>
+<script>
+(() => {
+  const selectorInRoot = (target, root) => {
+    const parts = [];
+    for (let element = target; element != null && parts.length < 64; element = element.parentElement) {
+      const id = element.id && globalThis.CSS?.escape?.(element.id);
+      if (id && id.length <= 256) {
+        const selector = ["#" + id, ...parts].join(" > ");
+        const matches = root.querySelectorAll(selector);
+        if (matches.length === 1 && matches[0] === target) {
+          return selector;
+        }
+      }
+      let index = 1;
+      for (let sibling = element.previousElementSibling; sibling != null; sibling = sibling.previousElementSibling) {
+        if (sibling.localName === element.localName) { index += 1; }
+      }
+      const tag = globalThis.CSS?.escape?.(element.localName) ?? element.localName;
+      parts.unshift(tag + ":nth-of-type(" + index + ")");
+      if (parts.join(" > ").length > 1024) { return null; }
+      if (element.parentElement == null) {
+        const selector = parts.join(" > ");
+        const matches = root.querySelectorAll(selector);
+        return matches.length === 1 && matches[0] === target ? selector : null;
+      }
+    }
+    return null;
+  };
+  const describeTarget = (element) => {
+    if (element == null || !element.isConnected) { return undefined; }
+    const tagName = element.localName.toLowerCase();
+    if (!/^[a-z][a-z0-9-]{0,63}$/.test(tagName)) { return undefined; }
+    const parts = [];
+    let current = element;
+    for (let depth = 0; depth < 16; depth += 1) {
+      const root = current.getRootNode();
+      const selector = selectorInRoot(current, root);
+      if (selector == null) { return undefined; }
+      parts.unshift(selector);
+      if (root === document) {
+        const selector = parts.length === 1 ? parts[0] : "shadow:" + parts.join(">>>");
+        if (selector.length > 1024) { return undefined; }
+        const label = (element.getAttribute("aria-label") || element.getAttribute("title") || "")
+          .replace(/[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]/gu, " ")
+          .replace(/\s+/g, " ").trim().slice(0, 160);
+        return { selector, tagName, ...(label ? { label } : {}) };
+      }
+      if (!(root instanceof ShadowRoot) || root.mode !== "open") { return undefined; }
+      current = root.host;
+    }
+    return undefined;
+  };
+  let previousSnapshot = JSON.stringify({ isHovering: false });
+  const reportHover = (event, isHovering, isTouch = false, target) => {
+    const report = isTouch
+      ? { isHovering: false, pointerType: "touch" }
+      : { isHovering, ...(isHovering && target != null ? { target } : {}) };
+    const snapshot = JSON.stringify(report);
+    if (snapshot === previousSnapshot) {
+      return;
+    }
+    previousSnapshot = snapshot;
+    void globalThis.openai
+      .callTool(
+        "__codex_inline_visualization_hover__",
+        { ...report, eventTime: globalThis.performance.timeOrigin + event.timeStamp },
+      )
+      .catch(() => {});
+  };
+
+  let hoveredElement;
+  let isTouchHover = false;
+  let latestHover = null;
+  let latestResetTime = 0;
+  const handlePointerHover = (event) => {
+    const isTouch = event.pointerType === "touch";
+    const element = isTouch ? undefined : event.composedPath().find((element) => element instanceof Element);
+    latestHover = { event, element, isTouch };
+    if (event.type === "pointermove" && element === hoveredElement && isTouch === isTouchHover) {
+      return;
+    }
+    hoveredElement = element;
+    isTouchHover = isTouch;
+    reportHover(event, !isTouch, isTouch, isTouch ? undefined : describeTarget(element));
+  };
+  const clearHover = (event) => {
+    hoveredElement = undefined;
+    isTouchHover = false;
+    latestHover = null;
+    reportHover(event, false);
+  };
+  globalThis.addEventListener("openai:set_globals", (event) => {
+    const resetTime = event.detail?.globals?.visualizationHoverReset;
+    if (typeof resetTime !== "number" || !Number.isFinite(resetTime) || resetTime <= latestResetTime) {
+      return;
+    }
+    latestResetTime = resetTime;
+    const latest = latestHover;
+    hoveredElement = undefined;
+    isTouchHover = false;
+    latestHover = null;
+    previousSnapshot = JSON.stringify({ isHovering: false });
+    // A host-observed exit can arrive after the pointer has already reentered.
+    if (latest != null && globalThis.performance.timeOrigin + latest.event.timeStamp > resetTime) {
+      latestHover = latest;
+      hoveredElement = latest.element;
+      isTouchHover = latest.isTouch;
+      reportHover(latest.event, !latest.isTouch, latest.isTouch,
+        latest.isTouch ? undefined : describeTarget(latest.element));
+    }
+  });
+  globalThis.addEventListener("pointerover", handlePointerHover, { capture: true });
+  // Moves between descendants in one shadow root do not emit pointerover outside
+  // that root. The identity guard avoids selector work while a target is unchanged.
+  globalThis.addEventListener("pointermove", handlePointerHover, { capture: true });
+  globalThis.addEventListener(
+    "pointerout",
+    (event) => {
+      if (event.pointerType !== "touch" && event.relatedTarget == null) {
+        clearHover(event);
+      }
+    },
+    { capture: true },
+  );
+  globalThis.addEventListener("pagehide", clearHover);
+})();
+</script>
+<script>
+(() => {
+  const report = (method) => {
+    void globalThis.openai.callTool("__codex_inline_visualization_input__", { method }).catch(() => {});
+  };
+  globalThis.addEventListener("pointerdown", () => report("pointer"), { capture: true });
+  globalThis.addEventListener("keydown", (event) => {
+    if (!event.isComposing && event.key !== "Shift" && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      report(["Tab","ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key) ? "keyboard-navigation" : "keyboard");
+    }
+  }, { capture: true });
+})();
+</script>
+<script>
+(() => {
+  const bubbledClicks = new WeakSet();
+  const interactiveSelector = [
+    "button", "input", "select", "textarea", "label", "summary", "a[href]",
+    "audio[controls]", "video[controls]", "[onclick]", "[data-visualization-interactive]",
+    '[contenteditable]:not([contenteditable="false"])',
+    ...[
+      "button", "checkbox", "combobox", "gridcell", "link", "listbox",
+      "menuitem", "menuitemcheckbox", "menuitemradio", "option", "radio",
+      "scrollbar", "searchbox", "slider", "spinbutton", "switch", "tab",
+      "textbox", "treeitem",
+    ].map((role) => '[role~="' + role + '"]'),
+  ].join(",");
+
+  globalThis.addEventListener("click", (event) => bubbledClicks.add(event));
+  globalThis.addEventListener("click", (event) => {
+    // Capture the path before a control can remove itself. Custom delegated
+    // controls can opt in with data-visualization-interactive.
+    const elements = event.composedPath().filter((target) => target instanceof Element);
+    const control = elements.find((element) => element.matches(interactiveSelector));
+    const widgetControl = event.isTrusted && control != null &&
+      !control.matches('img, [role~="img"]') &&
+      !elements.some((element) => element.matches('a[href], [role~="link"]'));
+    const isInteractiveTarget = control != null || elements.some((element) =>
+      element.hasAttribute("tabindex") && element.tabIndex >= 0) ||
+      (elements[0] != null && getComputedStyle(elements[0]).cursor === "pointer");
+    // Use a task, not a microtask: native dispatch can run microtasks between
+    // listeners. Propagation flags are reset when dispatch finishes:
+    // https://dom.spec.whatwg.org/#concept-event-dispatch
+    globalThis.setTimeout(() => {
+      void globalThis.openai.callTool("__codex_inline_visualization_click__", {
+        ...(widgetControl ? {widgetControl: true} : {}),
+        isInteractive: isInteractiveTarget || event.defaultPrevented ||
+          (event.bubbles && !bubbledClicks.has(event)),
+      }).catch(() => {});
+    }, 0);
+  }, { capture: true });
+})();
+</script>
+<script>
+(() => {
+  globalThis.addEventListener("keydown", (event) => {
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
+      event.shiftKey || !["ArrowLeft", "ArrowRight", "Escape"].includes(event.key)) {
+      return;
+    }
+    const target = event.composedPath().find((element) => element instanceof HTMLElement);
+    const editable = target?.closest("[contenteditable]");
+    const editing = target && (target.isContentEditable ||
+      (editable && editable.getAttribute("contenteditable") !== "false") ||
+      target.closest('input, textarea, select, [role="slider"], [role="spinbutton"], [role="combobox"], [role="listbox"], [role="grid"], [role="tree"], [role="tablist"], [role="menu"]'));
+    if (event.key !== "Escape" && editing) { return; }
+    // Let the widget handle the key before forwarding it across the sandbox.
+    globalThis.setTimeout(() => {
+      if (!event.defaultPrevented && globalThis.openai?.displayMode === "fullscreen") {
+        void globalThis.openai.callTool("__codex_inline_visualization_preview_key__", {
+          key: event.key,
+        }).catch(() => {});
+      }
+    }, 0);
+  });
+})();
+</script>
+
+
+<script>(() => {
+  const callTool = globalThis.openai?.callTool?.bind(globalThis.openai);
+  const panels = new Map();
+  const targetIds = new WeakMap();
+  let nextPanelId = 0;
+  let nextTargetId = 0;
+  let stopped = false;
+  let command = null;
+  let previews = new Map();
+
+  const send = (message) =>
+    Promise.resolve()
+      .then(() => callTool("__codex_visualization_annotations__", message))
+      .catch(() => null);
+  const liveTarget = (panel) => {
+    const target = panel.target.deref();
+    return target?.isConnected && target.ownerDocument === document
+      ? target
+      : null;
+  };
+
+  function owners() {
+    const result = new Map();
+    for (const panel of panels.values()) {
+      const target = liveTarget(panel);
+      if (target != null && panel.accepted != null) {
+        result.set(target, panel);
+      }
+    }
+    return result;
+  }
+
+  function isValue(control, value) {
+    switch (control.type) {
+      case "range":
+        return (
+          Number.isFinite(value) && value >= control.min && value <= control.max
+        );
+      case "color":
+        return (
+          typeof value === "string" &&
+          /^#(?:[\da-f]{3}|[\da-f]{4}|[\da-f]{6}|[\da-f]{8})$/i.test(value)
+        );
+      case "toggle":
+        return typeof value === "boolean";
+      case "select":
+        return (
+          typeof value === "string" &&
+          control.options.some((option) => option.value === value)
+        );
+      default:
+        return false;
+    }
+  }
+
+  function setValue(binding, value) {
+    if (liveTarget(binding.panel) == null) {
+      return;
+    }
+    try {
+      if (binding.object[binding.property] === value) {
+        return;
+      }
+      binding.object[binding.property] = value;
+      binding.panel.onChange?.();
+    } catch (error) {
+      globalThis.reportError(error);
+    }
+  }
+
+  function syncPreviews() {
+    const desired = new Map();
+    const activeOwners = owners();
+    for (const change of command?.changes ?? []) {
+      const panel = panels.get(change.registrationId);
+      if (
+        panel == null ||
+        panel.targetId !== change.targetId ||
+        activeOwners.get(liveTarget(panel)) !== panel
+      ) {
+        continue;
+      }
+      // Globals may precede an update's acknowledgement. Keep accepted previews
+      // while adding bindings, without recapturing their edited values.
+      if (panel.inFlight) {
+        for (const [binding, value] of previews) {
+          if (binding.panel === panel) {
+            desired.set(binding, value);
+          }
+        }
+        continue;
+      }
+      for (const edit of change.annotationControlChanges) {
+        const binding = panel.bindings.get(edit.callback);
+        const control = panel.accepted.find(
+          (candidate) => candidate.callback === edit.callback,
+        );
+        if (
+          binding != null &&
+          control != null &&
+          edit.previousValue === control.currentValue &&
+          edit.value !== control.currentValue &&
+          isValue(control, edit.value)
+        ) {
+          desired.set(binding, edit.value);
+        }
+      }
+    }
+    const previous = previews;
+    previews = desired;
+    for (const [binding] of previous) {
+      if (previews !== desired) {
+        return;
+      }
+      if (!desired.has(binding)) {
+        setValue(binding, binding.control.currentValue);
+      }
+    }
+    for (const [binding, value] of desired) {
+      // onChange can synchronously dispose a panel or register another one.
+      if (previews !== desired) {
+        return;
+      }
+      if (previous.get(binding) !== value) {
+        setValue(binding, value);
+      }
+    }
+  }
+
+  function targetSnapshot(panel) {
+    const target = liveTarget(panel);
+    if (target == null) {
+      throw new TypeError("Tweak container is unavailable");
+    }
+    const parts = [];
+    for (
+      let element = target;
+      element != null && parts.length < 12;
+      element = element.parentElement
+    ) {
+      const id = element.id && globalThis.CSS?.escape?.(element.id);
+      if (id && id.length < 256) {
+        parts.unshift(`#${id}`);
+        break;
+      }
+      let index = 1;
+      for (
+        let sibling = element.previousElementSibling;
+        sibling != null;
+        sibling = sibling.previousElementSibling
+      ) {
+        if (sibling.localName === element.localName) {
+          index += 1;
+        }
+      }
+      parts.unshift(`${element.localName}:nth-of-type(${index})`);
+    }
+    const label = [
+      target.getAttribute("aria-label"),
+      target.getAttribute("title"),
+      target.id,
+      target.localName,
+    ]
+      .map((value) =>
+        value
+          ?.replace(
+            // oxlint-disable-next-line no-control-regex -- Match the host metadata bounds.
+            /[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]/gu,
+            " ",
+          )
+          .replace(/\s+/g, " ")
+          .trim(),
+      )
+      .find((value) => value);
+    const { x, y, width, height } = target.getBoundingClientRect();
+    return {
+      id: panel.targetId,
+      label: label.slice(0, 80),
+      selector: parts.join(" > ").slice(0, 1024),
+      tagName: target.localName.toLowerCase(),
+      visible: panel.visible,
+      rect: { x, y, width, height },
+    };
+  }
+
+  function dispose(panel) {
+    if (panel.disposed) {
+      return;
+    }
+    panel.disposed = true;
+    if (panels.delete(panel.id)) {
+      syncPreviews();
+      void panel.pending.then(() =>
+        send({ type: "dispose", registrationId: panel.id }),
+      );
+    }
+    panel.bindings.clear();
+    panel.controls = [];
+    panel.accepted = null;
+  }
+
+  function queue(panel, control, target) {
+    panel.pending = panel.pending.then(async () => {
+      if (panel.disposed || stopped) {
+        return;
+      }
+      if (liveTarget(panel) == null) {
+        dispose(panel);
+        return;
+      }
+      // Rejected bindings must not leak into additions that are already queued.
+      const type = panel.accepted == null ? "register" : "update";
+      panel.inFlight = true;
+      const result = await send({
+        type,
+        registrationId: panel.id,
+        annotationControls: {
+          controlsMode: "replace",
+          controls: [...(panel.accepted ?? []), control],
+        },
+        targets: [{ ...target, visible: panel.visible }],
+      });
+      panel.inFlight = false;
+      if (panel.disposed) {
+        return;
+      }
+      if (Array.isArray(result?.annotationControls?.controls)) {
+        panel.accepted = result.annotationControls.controls;
+      } else {
+        panel.controls = panel.controls.filter(
+          (candidate) => candidate.callback !== control.callback,
+        );
+        panel.bindings.delete(control.callback);
+        if (type === "register") {
+          dispose(panel);
+          return;
+        }
+      }
+      syncPreviews();
+    });
+  }
+
+  // Object bindings and the sandbox bridge; the host owns all controls UI.
+  globalThis.Tweak = class Tweak {
+    #panel;
+    #disposed = false;
+
+    constructor({ container, onChange }) {
+      if (!this.supported) {
+        return;
+      }
+      if (
+        !(container instanceof Element) ||
+        container.ownerDocument !== document
+      ) {
+        throw new TypeError("Tweak needs a component element as its container");
+      }
+      let targetId = targetIds.get(container);
+      if (targetId == null) {
+        targetId = String(++nextTargetId);
+        targetIds.set(container, targetId);
+      }
+      this.#panel = {
+        id: `tweak-${++nextPanelId}`,
+        targetId,
+        target: new WeakRef(container),
+        onChange,
+        bindings: new Map(),
+        nextControlId: 0,
+        controls: [],
+        visible:
+          container.closest(".viz-carousel > [data-variant][hidden]") == null,
+        accepted: null,
+        pending: Promise.resolve(),
+        inFlight: false,
+        disposed: false,
+      };
+    }
+
+    get supported() {
+      return callTool != null && !stopped;
+    }
+
+    addSlider(
+      object,
+      property,
+      { min, max, step = 1, unit, label, reference } = {},
+    ) {
+      return this.#bind(object, property, {
+        type: "range",
+        label: unit ? `${label ?? property} (${unit})` : (label ?? property),
+        reference,
+        currentValue: object[property],
+        min,
+        max,
+        step,
+      });
+    }
+
+    addColorPicker(object, property, { label = property, reference } = {}) {
+      return this.#bind(object, property, {
+        type: "color",
+        label,
+        reference,
+        currentValue: object[property],
+      });
+    }
+
+    addToggle(object, property, { label = property, reference } = {}) {
+      return this.#bind(object, property, {
+        type: "toggle",
+        label,
+        reference,
+        currentValue: object[property],
+      });
+    }
+
+    addSelect(object, property, { options, label = property, reference }) {
+      return this.#bind(object, property, {
+        type: "select",
+        label,
+        reference,
+        currentValue: object[property],
+        options: options.map((option) =>
+          typeof option === "string"
+            ? { label: option, value: option }
+            : { label: option.label, value: option.value },
+        ),
+      });
+    }
+
+    dispose() {
+      this.#disposed = true;
+      if (this.#panel != null) {
+        dispose(this.#panel);
+      }
+    }
+
+    #bind(object, property, definition) {
+      const panel = this.#panel;
+      if (this.#disposed || panel?.disposed) {
+        throw new Error("Tweak has been disposed");
+      }
+      if (!this.supported) {
+        return this;
+      }
+      if (!isValue(definition, definition.currentValue)) {
+        throw new TypeError("Tweak bindings require a valid current value");
+      }
+      if (
+        panel.controls.length >= 12 ||
+        (!panels.has(panel.id) && panels.size >= 64)
+      ) {
+        throw new RangeError("Too many Tweak controls");
+      }
+      const callback = `${panel.id}-${++panel.nextControlId}`;
+      const payload = JSON.stringify({
+        controlsMode: "replace",
+        controls: [...panel.controls, { ...definition, callback }],
+      });
+      if (payload.length > 16_384) {
+        throw new RangeError("Tweak controls exceed the maximum size");
+      }
+      const annotationControls = JSON.parse(payload);
+      const control = annotationControls.controls.at(-1);
+      const target = targetSnapshot(panel);
+      panel.controls = annotationControls.controls;
+      panel.bindings.set(callback, {
+        panel,
+        object,
+        property,
+        control,
+      });
+      panels.set(panel.id, panel);
+      queue(panel, control, target);
+      return this;
+    }
+  };
+
+  function onGlobals(event) {
+    const globals = event.detail?.globals;
+    if (globals == null || !Object.hasOwn(globals, "visualizationAnnotation")) {
+      return;
+    }
+    const next = globals.visualizationAnnotation;
+    if (
+      next != null &&
+      (typeof next.active !== "boolean" ||
+        !Array.isArray(next.changes) ||
+        next.changes.length > 1024 ||
+        next.changes.some(
+          (change) =>
+            change == null ||
+            typeof change.registrationId !== "string" ||
+            typeof change.targetId !== "string" ||
+            !Array.isArray(change.annotationControlChanges) ||
+            change.annotationControlChanges.length > 12 ||
+            change.annotationControlChanges.some(
+              (edit) => edit == null || typeof edit.callback !== "string",
+            ),
+        ))
+    ) {
+      return;
+    }
+    command = next;
+    syncPreviews();
+  }
+
+  function close() {
+    command = { ...command, active: false };
+    void send({ type: "escape" });
+  }
+
+  function onPointerEvent(event) {
+    if (!command?.active || event.button !== 0 || event.defaultPrevented) {
+      return;
+    }
+    if (
+      event.target instanceof Element &&
+      event.target.closest(".viz-carousel > .viz-carousel-controls") != null
+    ) {
+      return;
+    }
+    const activeOwners = owners();
+    for (const target of event.composedPath()) {
+      const panel = activeOwners.get(target);
+      if (panel != null) {
+        if (event.type === "click") {
+          void send({
+            type: "select",
+            registrationId: panel.id,
+            targetId: panel.targetId,
+          });
+        }
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
+    }
+    if (event.type === "click") {
+      close();
+    }
+  }
+
+  function onKeyDown(event) {
+    if (
+      !command?.active ||
+      event.key !== "Escape" ||
+      event.defaultPrevented ||
+      event.isComposing
+    ) {
+      return;
+    }
+    event.preventDefault();
+    close();
+  }
+
+  function onPageHide(event) {
+    if (!event.isTrusted) {
+      return;
+    }
+    stopped = true;
+    command = null;
+    syncPreviews();
+    for (const panel of panels.values()) {
+      dispose(panel);
+    }
+    observer.disconnect();
+    globalThis.removeEventListener("openai:set_globals", onGlobals);
+    globalThis.removeEventListener("pointerdown", onPointerEvent, true);
+    globalThis.removeEventListener("mousedown", onPointerEvent, true);
+    globalThis.removeEventListener("click", onPointerEvent, true);
+    globalThis.removeEventListener("keydown", onKeyDown);
+    globalThis.removeEventListener("pagehide", onPageHide);
+  }
+
+  const observer = new MutationObserver(() => {
+    for (const panel of panels.values()) {
+      const target = liveTarget(panel);
+      if (target == null) {
+        if (command?.active && command.selection?.registrationId === panel.id) {
+          close();
+        }
+        dispose(panel);
+        continue;
+      }
+      const visible =
+        target.closest(".viz-carousel > [data-variant][hidden]") == null;
+      if (visible === panel.visible) {
+        continue;
+      }
+      panel.visible = visible;
+      panel.pending = panel.pending.then(async () => {
+        if (panel.disposed || stopped || panel.accepted == null) {
+          return;
+        }
+        if (liveTarget(panel) == null) {
+          dispose(panel);
+          return;
+        }
+        await send({
+          type: "update",
+          registrationId: panel.id,
+          annotationControls: {
+            controlsMode: "replace",
+            controls: panel.accepted,
+          },
+          targets: [targetSnapshot(panel)],
+        });
+      });
+    }
+  });
+  if (callTool != null) {
+    observer.observe(document, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["hidden"],
+    });
+    globalThis.addEventListener("openai:set_globals", onGlobals);
+    globalThis.addEventListener("pointerdown", onPointerEvent, true);
+    globalThis.addEventListener("mousedown", onPointerEvent, true);
+    globalThis.addEventListener("click", onPointerEvent, true);
+    globalThis.addEventListener("keydown", onKeyDown);
+    globalThis.addEventListener("pagehide", onPageHide);
+    onGlobals({ detail: { globals: globalThis.openai } });
+  }
+})();
+</script>
+
+
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>중년·노령묘 돌봄 및 관리 | 리서치 대시보드</title>
+<meta name="description" content="중년·노령묘 돌봄 조사 보고서, 8장 발표자료, 78개 정량 교차분석 항목을 탐색하는 한국어 리서치 대시보드. 자료 기준일 2026년 11월 24일.">
+<meta name="color-scheme" content="light">
+<style>
+
+@font-face{font-family:Pretendard;src:url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Pretendard;src:url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Pretendard;src:url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#F8F5ED;--point:#F1C8A8;--soft:#E8AD80;--accent:#9C572E;--card:#FFF;--ink:#332F2A;--muted:#766E63;--line:#E3DED4;--input-border:#82796B;--quiet:#F2EFE8;--focus:#76401F;--s:8px;--radius:8px;--header:80px;--side:248px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Pretendard,"Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}
+button,a,input,select,summary{-webkit-tap-highlight-color:transparent}
+button,summary,select{cursor:pointer}
+button,a{touch-action:manipulation}
+a{color:var(--accent);text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+button{border:1px solid var(--input-border);border-radius:var(--radius);background:white;min-height:44px;padding:8px 16px;font-weight:600}
+button:hover{background:var(--quiet)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+[hidden]{display:none!important}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:32px;line-height:1.35;font-weight:700;letter-spacing:-.035em}
+h2{font-size:24px;line-height:1.4;font-weight:600;letter-spacing:-.025em}
+h3{font-size:18px;line-height:1.5;font-weight:600}
+h4{font-size:16px;font-weight:600}
+p+p{margin-top:12px}
+small,.small{font-size:14px}
+.muted{color:var(--muted)}
+.eyebrow{font-size:14px;color:var(--accent);font-weight:700;letter-spacing:.08em}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.skip{position:fixed;left:16px;top:8px;z-index:100;transform:translateY(-150%);padding:12px;background:var(--ink);color:white;border-radius:8px}
+.skip:focus{transform:none}
+.site-header{height:var(--header);position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 32px}
+.identity{display:flex;align-items:center;gap:16px;min-width:0}
+.mark{width:40px;height:40px;background:var(--point);border-radius:8px;display:grid;place-items:center;color:var(--accent);flex:none}
+.mark svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.project{font-weight:700;font-size:18px;letter-spacing:-.02em}
+.header-meta{display:flex;align-items:center;gap:24px}
+.date{font-size:14px;color:var(--muted)}
+.download{border-color:var(--accent);color:var(--accent);background:transparent;white-space:nowrap}
+.mobile-toggle{display:none}
+.sidebar{position:fixed;top:var(--header);bottom:0;width:var(--side);padding:32px 16px;background:var(--bg);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto}
+.nav-label{font-size:14px;margin:0 16px 16px;color:var(--muted)}
+.nav-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.nav-list a{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:48px;color:var(--ink);text-decoration:none;border-radius:8px;border-left:3px solid transparent}
+.nav-list a[aria-current="location"]{background:var(--point);border-left-color:var(--accent);font-weight:700}
+.nav-list a:hover{background:#F1E8DB}
+.nav-list svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sidebar-note{margin-top:auto;padding:32px 16px 0;color:var(--muted);font-size:14px}
+.sidebar-note strong{display:block;color:var(--ink);margin-bottom:8px}
+main,.site-footer{margin-left:var(--side)}
+main{max-width:1680px;padding:32px 40px 64px}
+.breadcrumb{font-size:14px;color:var(--muted);margin-bottom:24px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.page-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:32px}
+.page-intro p{margin-top:12px;max-width:760px;color:var(--muted)}
+.tag{display:inline-block;font-size:14px;background:var(--quiet);padding:4px 10px;border-radius:4px;font-weight:600;color:var(--ink)}
+.tag.warm{background:var(--point);color:var(--ink)}
+section{scroll-margin-top:104px;margin-top:56px}
+section:first-of-type{margin-top:0}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
+.section-head p{font-size:14px;color:var(--muted);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.full{grid-column:span 12}.half{grid-column:span 6}.third{grid-column:span 4}.quarter{grid-column:span 3}.wide{grid-column:span 7}.narrow{grid-column:span 5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px;min-width:0}
+.card h3+ p,.card h3+.source{margin-top:8px}
+.card h3{margin-bottom:8px}
+.kpi{display:flex;flex-direction:column;gap:12px}
+.kpi .label{font-size:14px;font-weight:600;color:var(--muted)}
+.kpi strong{font-size:36px;line-height:1.2;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.kpi strong span{font-size:18px;font-weight:400;letter-spacing:0;margin-left:4px}
+.kpi .meta{font-size:14px}
+.kpi .source{margin-top:auto}
+.source{font-size:14px;color:var(--muted);display:block;margin-top:16px;line-height:1.6}
+.source a{color:var(--muted)}
+.callout{border-left:3px solid var(--accent);background:#F5E9DD;padding:16px 24px;border-radius:0 8px 8px 0}
+.callout strong{display:block;margin-bottom:4px}
+.callout p{font-size:14px}
+.insight{border-top:2px solid var(--accent)}
+.bullet{margin:12px 0 0;padding-left:20px}
+.bullet li+li{margin-top:8px}
+.stack{display:grid;gap:16px}
+.chart-header{display:flex;justify-content:space-between;gap:16px;align-items:start;margin-bottom:24px}
+.chart-header p{font-size:14px;color:var(--muted);margin-top:4px}
+.chart-note{font-size:14px;color:var(--muted);margin-top:16px}
+.bar-list{display:grid;gap:20px}
+.bar-item{display:block;border:0;background:transparent;width:100%;padding:0;text-align:left;font-weight:400}
+.bar-item:hover{background:transparent}
+.bar-item .bar-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:14px;margin-bottom:8px}
+.bar-item .bar-top strong{font-size:18px;font-weight:700}
+.track{display:block;height:24px;background:var(--quiet);border-radius:3px;position:relative}
+.fill{display:block;height:100%;background:var(--accent);border-radius:3px}
+.fill.striped{background:repeating-linear-gradient(135deg,var(--accent) 0,var(--accent) 8px,#B16D43 8px,#B16D43 10px)}
+.fill.soft{background:var(--soft);border:1px solid var(--accent)}
+.axis{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-top:12px;border-top:1px solid var(--input-border);padding-top:8px}
+.legend{font-size:14px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--accent);margin-right:6px}
+.legend .outline{background:var(--quiet);border:1px solid var(--input-border)}
+.donut-layout{display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap}
+.donut{width:192px;height:192px;position:relative;flex:none}
+.donut svg{width:100%;height:100%;overflow:visible}
+.donut-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;pointer-events:none}
+.donut-center strong{font-size:32px;line-height:1.2}
+.donut-center span{font-size:14px;color:var(--muted)}
+.donut-legend{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.donut-legend li{display:flex;gap:16px;justify-content:space-between;font-size:14px}
+.donut-legend strong{font-variant-numeric:tabular-nums}
+details{margin-top:16px}
+summary{font-size:14px;font-weight:600;color:var(--accent);min-height:40px;padding:8px 0}
+summary:hover{text-decoration:underline}
+.table-wrap{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:8px;background:white}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+caption{text-align:left;padding:16px;font-size:14px;font-weight:600;color:var(--ink)}
+th,td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--quiet);font-weight:600}
+tbody th{font-weight:600}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+.compact th,.compact td{padding:10px 12px}
+th button{border:0;background:transparent;padding:0;min-height:44px;text-align:left}
+.value{font-variant-numeric:tabular-nums;font-weight:700}
+.value small{display:block;font-weight:400;color:var(--muted);max-width:152px}
+.data-table{min-width:880px}
+.data-table th:nth-child(3){min-width:180px}
+.data-table td:last-child{width:35%;min-width:260px}
+.data-table details{margin:0}
+.data-table .source{font-size:14px;margin-top:4px}
+.record-detail{margin:8px 0 16px;font-size:14px}
+.record-detail dt{font-weight:600;margin-top:12px}
+.record-detail dd{margin:4px 0 0;white-space:pre-wrap;color:var(--muted)}
+.mono{font-variant-numeric:tabular-nums;white-space:nowrap}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:16px;align-items:end;margin:24px 0}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+input,select{height:48px;width:100%;border:1px solid var(--input-border);border-radius:8px;background:white;padding:8px 12px;min-width:0}
+select{padding-right:32px}
+.filters button{min-height:48px}
+.filter-state{display:flex;justify-content:space-between;gap:16px;align-items:center;margin:16px 0}
+.filter-state p{font-size:14px;color:var(--muted)}
+.binary-list{display:grid;gap:12px}
+.binary-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(100px,1fr);gap:16px;align-items:center;font-size:14px}
+.binary{height:32px;min-height:40px;font-size:14px;border-radius:4px}
+.binary.present{background:var(--accent);color:white;border-color:var(--accent)}
+.binary.absent{background:var(--quiet);border:1px dashed var(--input-border);color:var(--ink)}
+.observation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.observation-item{padding:20px 0;border-bottom:1px solid var(--line)}
+.observation-item p{font-size:16px;margin-top:8px}
+.observation-item .source{margin-top:8px}
+.stage-num{font-size:32px;line-height:1.2;font-weight:700;color:var(--accent);margin:16px 0 8px}
+.stage-num small{font-size:16px}
+.stage{border-top:3px solid var(--point)}
+.step-list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:20px}
+.step-list li{border-left:2px solid var(--point);padding-left:16px}
+.step-list strong{display:block;margin-bottom:4px}
+.step-list p{font-size:14px;color:var(--muted)}
+.ref-list{list-style:none;margin:0;padding:0}
+.ref-list li{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.ref-list li:last-child{border-bottom:0}
+.ref-list p{font-size:14px;color:var(--muted);margin-top:4px}
+.ref-meta{text-align:right;font-size:14px;color:var(--muted)}
+.site-footer{padding:32px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.site-footer strong{color:var(--ink)}
+.site-footer p{margin-top:8px}
+.tip{position:fixed;z-index:80;max-width:min(400px,calc(100vw - 32px));padding:12px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--ink);color:white;font-size:14px;box-shadow:0 4px 12px #332F2A18;pointer-events:auto}
+dialog{padding:24px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--bg);max-width:calc(100vw - 32px);width:360px;max-height:calc(100dvh - 32px)}
+dialog::backdrop{background:#332F2A66}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.nojs-note{margin-bottom:24px}
+@media(min-width:1800px){main{margin-right:auto}}
+@media(max-width:1200px){:root{--side:224px}main{padding:32px 24px 48px}.site-header{padding:16px 24px}.quarter{grid-column:span 6}.wide,.narrow{grid-column:span 6}.filters{grid-template-columns:1fr 1fr}.ref-list li{grid-template-columns:1fr}.ref-meta{text-align:left}}
+@media(max-width:900px){:root{--header:80px} .sidebar{display:none}main,.site-footer{margin-left:0}.mobile-toggle{display:inline-block;flex:none}.header-meta .date,.header-page{display:none}.project{font-size:16px}.identity{gap:12px}.mark{display:none}.site-header{padding:12px 16px}.page-intro{display:block}.page-intro>.tag{margin-top:16px}.third{grid-column:span 12}.site-footer{padding:24px}.site-header .download{font-size:14px;padding:8px 12px}}
+@media(max-width:640px){main{padding:24px 16px 40px}.grid{gap:16px}.card{padding:24px}.half,.wide,.narrow{grid-column:span 12}.quarter{grid-column:span 6}.kpi{padding:16px;gap:8px}.kpi strong{font-size:32px}.kpi .meta,.kpi .source{font-size:14px}.section-head{align-items:start;display:block}.section-head>.tag{margin-top:8px}.page-intro{margin-bottom:24px}h1{font-size:32px}section{margin-top:40px}.filters{grid-template-columns:1fr}.filter-state{display:block}.observation-grid{grid-template-columns:1fr}.bar-item .bar-top{gap:8px}.chart-header{display:block}.chart-header>.tag{margin-top:8px}.site-header{gap:8px}.identity{gap:8px}.project{font-size:14px;max-width:160px}.header-meta{gap:8px}.mobile-toggle{padding:8px 12px}.ref-list li{gap:8px}.donut-layout{gap:16px}.callout{padding:16px}.data-table{min-width:800px}}
+@media(max-width:360px){.quarter{grid-column:span 12}.site-header .download{padding:8px;font-size:14px}.mobile-toggle{padding:8px}.project{font-size:14px;max-width:135px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media print{.site-header,.sidebar,.filters,.filter-state,.download,.tip,dialog{display:none!important}main,.site-footer{margin:0;padding:16px}body{background:white}.grid{display:block}.card{break-inside:avoid;margin-bottom:16px}.table-wrap{overflow:visible}section{break-before:auto}a{color:var(--ink)}}
+
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip">본문 바로가기</a>
+<header class="site-header">
+ <div class="identity"><button type="button" class="mobile-toggle" id="menu-open" aria-controls="mobile-menu" aria-expanded="false">메뉴</button><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9 4 3l6 4h4l6-4-1 6c2 2 2 7-1 9-3 3-9 3-12 0C3 16 3 11 5 9Z"></path><path d="M8 12h.01M16 12h.01M10 16l2 1 2-1"></path></svg></div><div><p class="project">중년·노령묘 돌봄 및 관리</p><p class="small muted header-page">리서치 대시보드 · <span id="header-current">종합 현황</span></p></div></div>
+ <div class="header-meta"><div class="date">자료 기준일 <strong>2026. 11. 24.</strong></div><button type="button" class="download" id="download">index.html 저장</button></div>
+</header>
+<aside class="sidebar" aria-label="대시보드 탐색"><p class="nav-label">리서치 탐색</p><nav aria-label="주요 메뉴"><ul class="nav-list"><li><a href="#overview" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span>종합 현황</span></a></li><li><a href="#research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v16h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4zM12 5v16"></path></svg><span>연구 개요</span></a></li><li><a href="#findings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"></path></svg><span>주요 조사 결과</span></a></li><li><a href="#quantitative"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v17h17M8 16V9M13 16V5M18 16v-5"></path></svg><span>정량 데이터 분석</span></a></li><li><a href="#care"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-10a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 5-8 10-8 10z"></path></svg><span>돌봄 및 관리</span></a></li><li><a href="#conclusion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM8 11l3 3 5-6M8 22h8"></path></svg><span>결론 및 시사점</span></a></li><li><a href="#references"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14l6-6M8 16l-2 2a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0M16 8l2-2a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4 0"></path></svg><span>참고 자료 및 출처</span></a></li></ul></nav><div class="sidebar-note"><strong>평소 모습과 변화 추세</strong>관찰과 기록을 다음 돌봄으로 연결합니다.<p>보고서 · 발표자료 · 정량 데이터</p></div></aside>
+<dialog id="mobile-menu" aria-labelledby="mobile-title"><div class="dialog-head"><h2 id="mobile-title">리서치 탐색</h2><button id="menu-close" type="button">닫기</button></div><nav aria-label="모바일 주요 메뉴"><ul class="nav-list"><li><a href="#overview" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span>종합 현황</span></a></li><li><a href="#research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v16h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4zM12 5v16"></path></svg><span>연구 개요</span></a></li><li><a href="#findings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"></path></svg><span>주요 조사 결과</span></a></li><li><a href="#quantitative"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v17h17M8 16V9M13 16V5M18 16v-5"></path></svg><span>정량 데이터 분석</span></a></li><li><a href="#care"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-10a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 5-8 10-8 10z"></path></svg><span>돌봄 및 관리</span></a></li><li><a href="#conclusion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM8 11l3 3 5-6M8 22h8"></path></svg><span>결론 및 시사점</span></a></li><li><a href="#references"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14l6-6M8 16l-2 2a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0M16 8l2-2a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4 0"></path></svg><span>참고 자료 및 출처</span></a></li></ul></nav></dialog>
+<main id="main" tabindex="-1">
+ <nav class="breadcrumb" aria-label="현재 위치"><span>리서치 대시보드</span><span aria-hidden="true">/</span><span id="breadcrumb-current">종합 현황</span></nav>
+ <div class="page-intro"><div><p class="eyebrow">CARE &amp; RESEARCH</p><h1>중년·노령묘 돌봄 및 관리</h1><p>생애주기별 건강관리와 일상 관찰, 지속 가능한 돌봄 기록을 함께 살펴봅니다. 수치는 보고서와 발표자료의 항목 반영 여부를 비교한 결과입니다.</p></div><span class="tag warm">조사 보고서 · 초안 기반</span></div>
+ <noscript><div class="callout nojs-note"><strong>자바스크립트가 꺼져 있습니다.</strong><p>모든 본문·차트 원본 수치·정량 데이터는 아래에서 확인할 수 있습니다. 검색·필터·정렬·파일 저장에는 자바스크립트가 필요합니다.</p></div><style>.download,.mobile-toggle,.filters,.filter-state{display:none!important}.sidebar{display:block;position:static;width:100%;border:0}main,.site-footer{margin-left:0}</style></noscript>
+ <section id="overview" aria-labelledby="overview-title">
+  <div class="section-head"><div><h2 id="overview-title" tabindex="-1">종합 현황</h2><p>조사 범위와 문서 간 항목 대응을 한눈에 확인합니다.</p></div><span class="tag">정량 교차분석 기준</span></div>
+  <div class="grid"><article class="card kpi quarter"><div class="label">일상 관찰 영역</div><strong>7<span>개</span></strong><p class="meta">보고서 표 2의 관찰 주제</p><small class="source">기준: 2026. 11. 24.<br>Q014 · 보고서 Ⅱ-2 표 2</small></article><article class="card kpi quarter"><div class="label">관찰 주제 대응률</div><strong>85.7<span>%</span></strong><p class="meta">발표자료 4번에 대응 6 / 7개</p><small class="source">기준: 2026. 11. 24.<br>Q016 · 보고서 Ⅱ-2 / 발표자료 4번</small></article><article class="card kpi quarter"><div class="label">기록 구성 반영</div><strong>4 / 4<span>개</span></strong><p class="meta">구성 항목의 존재 여부 100%</p><small class="source">기준: 2026. 11. 24.<br>Q026~028 · 보고서 Ⅲ-2 / 발표자료 7번</small></article><article class="card kpi quarter"><div class="label">출처명 표기 페이지</div><strong>25<span>%</span></strong><p class="meta">전체 8장 중 2장에 출처명 표기</p><small class="source">기준: 2026. 11. 24.<br>Q048~049 · 발표자료 1~8번</small></article>
+   <div class="callout full"><strong>수치가 말하는 범위</strong><p>85.7%·100%는 항목의 존재 여부입니다. 세부 내용 보존율·의학적 정확도·돌봄 효과를 뜻하지 않습니다. 표본조사에 따른 유병률이나 시장 수요는 이 자료에서 산출할 수 없습니다.</p></div>
+   <article class="card wide">
+    <div class="chart-header"><div><h3>주제·구성·예시의 반영률</h3><p>보고서를 기준으로 발표자료의 해당 항목 존재 여부 비교</p></div><span class="tag">단위 %</span></div>
+    <div class="bar-list" aria-label="항목별 반영률 막대 차트">
+     <button type="button" class="bar-item" data-tip="관찰 영역: 6/7개, 85.7%. 보고서 표 2와 발표자료 4번의 주제 대응 여부입니다."><span class="bar-top"><span>관찰 영역 <span class="muted">6 / 7개</span></span><strong>85.7%</strong></span><span class="track"><span class="fill" style="width:85.7%"></span></span></button>
+     <button type="button" class="bar-item" data-tip="기록 구성: 4/4개, 100%. 보고서 Ⅲ-2와 발표자료 7번의 구성 항목 존재 여부입니다."><span class="bar-top"><span>기록 구성 <span class="muted">4 / 4개</span></span><strong>100%</strong></span><span class="track"><span class="fill striped" style="width:100%"></span></span></button>
+     <button type="button" class="bar-item" data-tip="응급 예시: 지정된 4/4개, 100%. 보고서 Ⅱ-4와 발표자료 6번의 4개 예시 존재 여부입니다."><span class="bar-top"><span>응급 예시 <span class="muted">4 / 4개</span></span><strong>100%</strong></span><span class="track"><span class="fill soft" style="width:100%"></span></span></button>
+    </div>
+    <div class="axis" aria-label="수치축 0에서 100퍼센트"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div>
+    <p class="chart-note">세 지표의 분모와 집계 대상이 다르므로 합산·평균하지 않습니다.</p>
+    <details><summary>차트 원본 수치·산출 기준</summary><div class="table-wrap"><table class="compact"><caption>항목 존재 여부 · 기준일 2026. 11. 24.</caption><thead><tr><th scope="col">항목</th><th scope="col">분자 / 분모</th><th scope="col">비율</th><th scope="col">근거</th></tr></thead><tbody><tr><th scope="row">관찰 영역</th><td>6 / 7개</td><td>85.7%</td><td>Q016 · 보고서 Ⅱ-2 / 발표자료 4번</td></tr><tr><th scope="row">기록 구성</th><td>4 / 4개</td><td>100%</td><td>Q028 · 보고서 Ⅲ-2 / 발표자료 7번</td></tr><tr><th scope="row">응급 예시</th><td>4 / 4개</td><td>100%</td><td>Q035 · 보고서 Ⅱ-4 / 발표자료 6번</td></tr></tbody></table></div><p class="source">각 분자 ÷ 분모 × 100. 85.7%는 소수 첫째 자리까지 반올림한 원본 값입니다.</p></details>
+    <p class="source"><a href="#quantitative">정량 데이터 Q016·Q028·Q035</a> · 기준일 2026. 11. 24.</p>
+   </article>
+   <article class="card narrow">
+    <div class="chart-header"><div><h3>발표자료의 출처명 표기</h3><p>전체 8장 중 출처명이 표기된 페이지 구성</p></div><span class="tag">단위 장 · %</span></div>
+    <div class="donut-layout"><div class="donut"><svg viewBox="0 0 200 200" role="group" aria-label="출처명 표기 2장 25%, 미표기 6장 75%"><circle cx="100" cy="100" r="75" fill="none" stroke="#E3DED4" stroke-width="24" tabindex="0" role="img" aria-label="출처명 미표기 6장, 75퍼센트" data-tip="출처명 미표기: 8장 중 6장, 75%. 8 − 2 = 6장, 6 ÷ 8 × 100의 단순 보완 계산입니다."></circle><circle cx="100" cy="100" r="75" fill="none" stroke="#9C572E" stroke-width="24" pathLength="100" stroke-dasharray="25 75" transform="rotate(-90 100 100)" tabindex="0" role="img" aria-label="출처명 표기 2장, 25퍼센트" data-tip="출처명 표기: 8장 중 2장, 25%. 발표자료 3번과 6번. Q048·Q049."></circle></svg><div class="donut-center"><strong>25%</strong><span>2 / 8장 표기</span></div></div><ul class="donut-legend"><li><span>■ 출처명 표기</span><strong>2장</strong></li><li><span>□ 출처명 미표기</span><strong>6장</strong></li></ul></div>
+    <p class="chart-note">출처명이 있는 페이지의 비율입니다. 근거가 확보된 내용의 비율을 의미하지 않습니다.</p>
+    <details><summary>차트 원본 수치·계산</summary><div class="table-wrap"><table class="compact"><caption>발표자료 1~8번 · 기준일 2026. 11. 24.</caption><thead><tr><th scope="col">구분</th><th scope="col">수</th><th scope="col">비율</th></tr></thead><tbody><tr><th scope="row">출처명 표기</th><td>2장</td><td>25%</td></tr><tr><th scope="row">출처명 미표기</th><td>6장</td><td>75%</td></tr></tbody></table></div><p class="source">표기: 2 ÷ 8 × 100. 미표기: 8 − 2 = 6장, 6 ÷ 8 × 100 = 75%. 미표기는 원본 차트 연결 데이터의 보완 계산입니다.</p></details>
+    <p class="source">Q003·Q048·Q049 / Excel [차트] 시트 E50:E51<br>기준일 2026. 11. 24.</p>
+   </article>
+   <article class="card full insight"><span class="tag">조사 결과</span><h3 style="margin-top:12px">연령과 질환 상태, 평소의 변화를 함께 살핍니다.</h3><p>중년 성묘는 7~10세, 노령묘는 10세 초과로 구분합니다. 생애 말기는 모든 연령에서 가능한 별도 돌봄 단계입니다. 돌봄 계획에는 고양이의 편안함과 보호자의 시간·비용·실행 여력을 함께 반영합니다.</p><p class="source">보고서 Ⅰ·Ⅱ-1·Ⅱ-4 / 발표자료 3·6·8번</p></article>
+  </div>
+ </section>
+ <section id="research" aria-labelledby="research-title">
+  <div class="section-head"><div><h2 id="research-title" tabindex="-1">연구 개요</h2><p>보고서의 목적·범위와 문서 교차분석 방법</p></div></div>
+  <div class="grid">
+   <article class="card half"><h3>배경과 목적</h3><p>노화에 따른 건강·생활 변화를 이해하고, 보호자의 일상 관찰과 정기 진찰을 연계합니다. 연령별 관리와 주요 관찰 항목을 정리하여 돌봄 및 관련 콘텐츠 기획의 기초자료로 활용합니다.</p><p class="source">보고서 Ⅰ / 발표자료 2번</p></article>
+   <article class="card half"><h3>대상과 범위</h3><p>중년 성묘·노령묘의 예방 진찰과 검사, 영양·이동·행동·구강 관리, 만성질환의 진료 연계, 완화·말기 돌봄 및 기록 활용을 다룹니다.</p><p class="source">보고서 Ⅰ·Ⅱ / 별도 조사 표본 수: 확인 불가</p></article>
+   <article class="card full"><h3>자료 활용 방법</h3><div class="grid" style="margin-top:16px"><div class="third"><h4>보고서</h4><p>세부 설명·근거·용어와 적용 제한을 확인합니다.</p></div><div class="third"><h4>발표자료</h4><p>핵심 메시지와 8장 구성의 정보 흐름을 확인합니다.</p></div><div class="third"><h4>정량 교차분석</h4><p>문서 간 항목 존재 여부와 표현 차이를 비교합니다. 표본 기반의 실증조사와 구분합니다.</p></div></div><p class="source">분석 대상: 보고서 1건·발표자료 1건(8장) · Q001~Q003<br>원자료 기준일 2026. 11. 24. / 보고서 입력 조사일 2026. 11. 17.</p></article>
+  </div>
+ </section>
+ <section id="findings" aria-labelledby="findings-title">
+  <div class="section-head"><div><h2 id="findings-title" tabindex="-1">주요 조사 결과</h2><p>집에서 관찰한 변화를 진료 상담으로 연결하는 항목</p></div><span class="tag">보고서 Ⅱ-2 표 2</span></div>
+  <article class="card"><h3>평소와 비교할 7개 관찰 영역</h3><p class="muted">시작 시점과 동반 변화를 함께 기록합니다. 하나의 변화에는 여러 원인이 겹칠 수 있습니다.</p><div class="observation-grid"><article class="observation-item"><h3>체중·근육</h3><p>체중 증감, 등·허벅지의 양감 변화</p><small class="source">진료 때 논의: 체중·BCS·MCS, 식사량, 기저질환</small></article><article class="observation-item"><h3>음수·배설 / 신장</h3><p>물·소변의 양과 횟수, 구토·식욕 변화</p><small class="source">진료 때 논의: 혈액·소변검사, 단백뇨·혈압, 반복 추세</small></article><article class="observation-item"><h3>점프·통증 / 관절</h3><p>오르내리기, 그루밍, 화장실 사용의 변화</p><small class="source">진료 때 논의: 관절·척추·통증 평가, 가정 촬영 영상</small></article><article class="observation-item"><h3>식욕·체중 / 갑상선</h3><p>잘 먹는데 체중 감소, 과활동·밤 울음</p><small class="source">진료 때 논의: 총 T4 등 갑상선 평가, 신장 기능·혈압</small></article><article class="observation-item"><h3>심혈관·호흡</h3><p>호흡 양상, 활동 저하, 갑작스러운 시각 변화</p><small class="source">진료 때 논의: 혈압·청진, 필요 시 심장 평가</small></article><article class="observation-item"><h3>행동·감각·인지</h3><p>수면·발성·방향감각·상호작용 변화</p><small class="source">진료 때 논의: 통증, 질환, 시청각·환경 원인 평가</small></article><article class="observation-item"><h3>먹는 방식·구강</h3><p>음식 흘림, 침·구취, 씹는 방식 변화</p><small class="source">진료 때 논의: 구강·치과 평가와 통증 관리</small></article></div><p class="source">BCS: 체형점수 / MCS: 근육상태점수. 관찰 내용은 특정 질환의 확진 근거가 아닙니다.<br>보고서 Ⅱ-2 표 2 / 발표자료 4번 / Q014·Q019~Q025</p></article>
+  <div class="grid" style="margin-top:24px">
+   <article class="card half"><h3>만성 신장질환</h3><p>진단 후 안정된 상태의 반복 측정값으로 병기를 검토하고 단백뇨와 전신 혈압으로 세분화합니다. 크레아티닌·SDMA를 함께 해석하며 치료 반응에 따라 계획을 조정합니다.</p><p class="source">보고서 Ⅱ-2 / <a href="#ref-5">IRIS 지침</a><br>세부 치료 임계값·투약 조건은 보고서의 추가 검토 대상입니다.</p></article>
+   <article class="card half"><h3>갑상선기능항진증</h3><p>약물·방사성 요오드·수술·식이 치료를 개체 상태에 맞춰 검토합니다. 치료 중 갑상선·신장 기능과 부작용을 추적합니다. 방사성 요오드 치료와 요오드 제한 식이는 별개의 선택지입니다.</p><p class="source">보고서 Ⅱ-2·Ⅲ-1 / <a href="#ref-7">Cornell 안내</a></p></article>
+   <article class="card full"><span class="tag">자료 간 차이</span><h3 style="margin-top:12px">요약 과정에서 줄어든 조건과 세부 설명</h3><p>발표자료 4번에는 심혈관·호흡이 별도 일상 관찰 항목으로 제시되지 않습니다. 호흡 곤란은 6번 응급 신호에 포함됩니다. 15세 초과의 약 4개월 간격은 보고서에서 ‘건강한 개체의 추가 관리 참고 기준’입니다.</p><details><summary>주요 생략·표현 변경 비교 보기</summary><div class="table-wrap" tabindex="0" role="region" aria-label="문서별 표현 비교 표"><table><caption>문서 간 설명 차이 · Q070~Q076</caption><thead><tr><th scope="col">주제</th><th scope="col">보고서</th><th scope="col">발표자료</th></tr></thead><tbody><tr><th scope="row">검사 계획</th><td>진찰·병력을 바탕으로 혈구·혈액화학·소변검사, 총 T4·혈압 등을 검토하며 필요한 추가 검사와 빈도는 개체별 결정</td><td>3번: 만성 질환 조기 발견을 위한 심화 검사 병행</td></tr><tr><th scope="row">만성 신장질환</th><td>안정된 상태의 반복 측정값으로 병기 검토; 단백뇨·혈압 세분화, 크레아티닌·SDMA 해석과 치료 반응에 따른 조정</td><td>4번: 신장·배설 관찰 주제는 포함; 병기·반복 측정·치료 반응 추적의 상세 설명 없음</td></tr><tr><th scope="row">갑상선기능항진증</th><td>약물·방사성 요오드·수술·식이 치료를 개체 상태에 맞게 검토; 치료 중 갑상선·신장 기능 및 부작용 추적</td><td>4번: 갑상선 관련 생활 변화 관찰은 포함; 치료 선택지와 치료 중 추적 설명 없음</td></tr><tr><th scope="row">영양 관리</th><td>신장 처방식과 단백질·인 조정, 보충제의 필요성·적용 범위를 담당 수의사와 검토</td><td>5번: 동반질환에 따른 식이 검토 및 처방식·보충제 상담 안내; 단백질·인 조정 상세는 없음</td></tr><tr><th scope="row">환경 관리의 안정성</th><td>감각·인지 변화가 있으면 주요 자원 위치와 일과를 안정적으로 유지</td><td>5번: 자원 접근성과 환경 변경 후 반응 기록은 포함; 위치·일과의 안정적 유지 설명 없음</td></tr><tr><th scope="row">환경 조정 표현</th><td>낮은 입구의 화장실과 계단·경사로를 검토</td><td>5번: 입구가 낮은 화장실 교체; 계단·경사로 설치</td></tr><tr><th scope="row">완화 돌봄 목표 재논의</th><td>편안한 시간과 힘든 시간의 추세를 공유하고 치료 목표를 재논의</td><td>6번: 의료진과 돌봄 목표·연락망 사전 공유 중심</td></tr></tbody></table></div></details><p class="source">Q007·Q011·Q023·Q070~Q076 / 생략을 의학적 오류로 단정하거나 독립 오류 건수로 합산하지 않습니다.</p></article>
+  </div>
+ </section>
+ <section id="quantitative" aria-labelledby="quantitative-title">
+  <div class="section-head"><div><h2 id="quantitative-title" tabindex="-1">정량 데이터 분석</h2><p>원본 Excel의 정량 교차분석 78항목과 네 가지 차트 주제</p></div><span class="tag">기준일 2026. 11. 24.</span></div>
+  <div class="grid">
+   <article class="card half">
+    <div class="chart-header"><div><h3>일상 관찰 주제의 대응 여부</h3><p>보고서 7개 영역에 대한 발표자료 4번의 별도 항목 존재</p></div><span class="tag">단위 1 / 0</span></div>
+    <div class="binary-list" aria-label="관찰 주제별 항목 존재 여부"><div class="binary-row"><span>체중·근육</span><button type="button" class="binary present" data-tip="체중·근육: 1 (별도 항목 있음). 구체적 진료 평가 항목 대부분 생략; 주제 존재 여부만 집계" aria-label="체중·근육, 1, 별도 항목 있음">1 · 있음</button></div><div class="binary-row"><span>음수·배설 / 신장</span><button type="button" class="binary present" data-tip="음수·배설 / 신장: 1 (별도 항목 있음). 증가 중심 표현; 구토·식욕 변화 생략" aria-label="음수·배설 / 신장, 1, 별도 항목 있음">1 · 있음</button></div><div class="binary-row"><span>점프·통증 / 관절</span><button type="button" class="binary present" data-tip="점프·통증 / 관절: 1 (별도 항목 있음). 화장실 사용 변화 생략" aria-label="점프·통증 / 관절, 1, 별도 항목 있음">1 · 있음</button></div><div class="binary-row"><span>식욕·체중 / 갑상선</span><button type="button" class="binary present" data-tip="식욕·체중 / 갑상선: 1 (별도 항목 있음). 잘 먹는데 체중 감소를 식욕 증가와 체중 감소로 표현" aria-label="식욕·체중 / 갑상선, 1, 별도 항목 있음">1 · 있음</button></div><div class="binary-row"><span>심혈관·호흡</span><button type="button" class="binary absent" data-tip="심혈관·호흡: 0 (별도 항목 없음). 호흡 곤란은 6번 응급 신호에 포함" aria-label="심혈관·호흡, 0, 별도 항목 없음">0 · 없음</button></div><div class="binary-row"><span>행동·감각·인지</span><button type="button" class="binary present" data-tip="행동·감각·인지: 1 (별도 항목 있음). 감각·상호작용 변화 축약" aria-label="행동·감각·인지, 1, 별도 항목 있음">1 · 있음</button></div><div class="binary-row"><span>먹는 방식·구강</span><button type="button" class="binary present" data-tip="먹는 방식·구강: 1 (별도 항목 있음). 구체적 진료 평가 항목 대부분 생략; 주제 존재 여부만 집계" aria-label="먹는 방식·구강, 1, 별도 항목 있음">1 · 있음</button></div></div>
+    <div class="legend"><span><i></i>1 = 있음</span><span><i class="outline"></i>0 = 없음</span></div>
+    <p class="chart-note">1·0은 이진 부호입니다. 의학적 중요도나 발생률을 나타내지 않습니다.</p>
+    <details><summary>차트 원본 수치</summary><div class="table-wrap"><table class="compact"><caption>보고서 Ⅱ-2 표 2 / 발표자료 4번 · Q019~Q025</caption><thead><tr><th scope="col">관찰 영역</th><th scope="col">존재 여부</th><th scope="col">발표자료</th></tr></thead><tbody><tr><th scope="row">체중·근육</th><td>1</td><td>체중·근육</td></tr><tr><th scope="row">음수·배설 / 신장</th><td>1</td><td>신장·배설</td></tr><tr><th scope="row">점프·통증 / 관절</th><td>1</td><td>관절·통증</td></tr><tr><th scope="row">식욕·체중 / 갑상선</th><td>1</td><td>갑상선</td></tr><tr><th scope="row">심혈관·호흡</th><td>0</td><td>별도 일상 관찰 항목 없음</td></tr><tr><th scope="row">행동·감각·인지</th><td>1</td><td>행동·인지</td></tr><tr><th scope="row">먹는 방식·구강</th><td>1</td><td>구강 건강</td></tr></tbody></table></div></details>
+    <p class="source">Q019~Q025 / 기준일 2026. 11. 24.<br>심혈관·호흡 중 호흡 곤란은 발표자료 6번에 있습니다.</p>
+   </article>
+   <article class="card half">
+    <div class="chart-header"><div><h3>진찰 간격의 참고 기준</h3><p>연령·건강 조건별 간격을 월 단위로 비교</p></div><span class="tag">단위 개월</span></div>
+    <div class="bar-list" aria-label="진찰 간격 비교 막대 차트">
+     <button type="button" class="bar-item" data-tip="7~10세: 최소 연 1회를 12개월 간격으로 환산. 12 ÷ 1 = 12. Q009 / 원본 차트 M50."><span class="bar-top"><span>7~10세<br><span class="muted">최소 연 1회의 환산</span></span><strong>12개월</strong></span><span class="track"><span class="fill" style="width:100%"></span></span></button>
+     <button type="button" class="bar-item" data-tip="10세 초과: 최소 6개월마다 진찰. 개체 상태에 따라 더 짧게 조정 가능. Q010."><span class="bar-top"><span>10세 초과<br><span class="muted">최소 6개월마다</span></span><strong>6개월</strong></span><span class="track"><span class="fill striped" style="width:50%"></span></span></button>
+     <button type="button" class="bar-item" data-tip="건강한 15세 초과: 약 4개월 간격의 추가 관리 참고값. 10세 초과 집단의 하위 범위. Q011."><span class="bar-top"><span>건강한 15세 초과<br><span class="muted">추가 관리 참고</span></span><strong>약 4개월</strong></span><span class="track"><span class="fill soft" style="width:33.333333%"></span></span></button>
+    </div>
+    <div class="axis" aria-label="수치축 0에서 12개월"><span>0</span><span>3</span><span>6</span><span>9</span><span>12개월</span></div>
+    <p class="chart-note">15세 초과는 10세 초과 집단의 하위 범위입니다. 세 집단을 중복 합산하지 않습니다. 진찰 간격이며 검사 주기·관리 효과를 뜻하지 않습니다.</p>
+    <details><summary>차트 원본 수치·연간 환산</summary><div class="table-wrap"><table class="compact"><caption>보고서 Ⅱ-1 / 발표자료 3번 · Q009~Q013</caption><thead><tr><th scope="col">대상</th><th scope="col">개월</th><th scope="col">연간 참고</th></tr></thead><tbody><tr><th scope="row">7~10세</th><td>12개월 환산</td><td>최소 1회/년</td></tr><tr><th scope="row">10세 초과</th><td>6개월</td><td>최소 2회/년 환산</td></tr><tr><th scope="row">건강한 15세 초과</th><td>약 4개월 참고</td><td>약 3회/년 환산</td></tr></tbody></table></div><p class="source">12 ÷ 6 = 2, 12 ÷ 4 = 3의 단순 환산. 실제 내원·검사 횟수가 아닙니다. 생애 말기는 고정 간격을 산출할 수 없습니다(Q069).</p></details>
+    <p class="source">Q009~Q013 / Excel [차트] 시트 M50:M52<br>기준일 2026. 11. 24.</p>
+   </article>
+  </div>
+  <article class="card full" style="margin-top:24px">
+   <h3>정량 교차분석 전체 데이터</h3><p class="muted">분류·상태를 선택하거나 항목·근거·본문을 검색하세요. ‘근거·상세 보기’에서 원본 15개 필드를 확인할 수 있습니다.</p>
+   <form class="filters" id="data-filters" role="search" aria-label="정량 데이터 검색 및 필터">
+    <div class="field"><label for="search">데이터 검색</label><input id="search" type="search" placeholder="예: 신장, Q016, 검사" autocomplete="off" aria-describedby="search-help"></div>
+    <div class="field"><label for="category">분류</label><select id="category"><option value="">전체 분류</option><option>분석 대상</option><option>연령</option><option>돌봄 단계</option><option>진찰 주기</option><option>연간 환산</option><option>관찰 영역 요약</option><option>관찰 영역 상세</option><option>기록 구성 요약</option><option>기록 구성 상세</option><option>응급 신호 요약</option><option>응급 신호 상세</option><option>식욕부진 시간</option><option>출처 집계</option><option>검토 항목</option><option>산출 불가</option><option>계산 제외 참고값</option><option>지표 사용 제한</option><option>검토 항목 상세</option><option>지침명 상세</option><option>진찰 주기 비교</option><option>생략·표현 변경 비교</option><option>향후 과제 비교</option></select></div>
+    <div class="field"><label for="status">상태</label><select id="status"><option value="">전체 상태</option><option>집계</option><option>일치</option><option>본문 일치·표시 모호</option><option>명칭 추가·표시 모호</option><option>설명 축약</option><option>수치 일치·조건과 권고 강도 차이</option><option>최소 빈도 수준의 단순 환산</option><option>약; 단순 환산</option><option>주제 대응</option><option>별도 항목 없음</option><option>구성 반영</option><option>예시 반영</option><option>분류 차이</option><option>보고서에만 명시</option><option>산출 불가</option><option>계산 제외</option><option>산출하지 않음</option><option>추가 확인 필요</option><option>수의학적 검토 필요</option><option>시점 설명 보완·세부 조건 추가 확인 필요</option><option>용어 구분하여 정리 완료</option><option>추가 검증 필요·국내 허가와 이용 가능 여부 확인불가</option><option>개정 안내 일부 확인·상세 PDF 및 세부 조건 확인 제한</option><option>명칭 표기 확인</option><option>고정 수치로 비교 불가</option><option>검사 항목·개체별 선택 조건 축약</option><option>상세 관리 설명 생략</option><option>치료·추적 설명 생략</option><option>구체적 검토 내용 축약</option><option>일부 환경 관리 설명 생략</option><option>검토에서 실행 표현으로 강화</option><option>추세에 따른 목표 재논의 설명 축약</option><option>검증 계획의 대상·평가 항목 축약</option><option>독립 과제 미제시</option></select></div>
+    <button type="reset">조건 초기화</button>
+   </form>
+   <p id="search-help" class="small muted">여러 검색어는 공백으로 구분합니다. 모든 검색어를 포함한 항목을 표시합니다. 필터는 전체 데이터 테이블에 적용되며 위 차트의 기준은 유지됩니다.</p>
+   <div class="filter-state"><p id="result-count" role="status" aria-live="polite" aria-atomic="true">전체 78개 중 78개 표시</p><p id="sort-note">초기 정렬: ID 오름차순 · 제목 버튼으로 정렬</p></div>
+   <div class="table-wrap" tabindex="0" role="region" aria-label="정량 교차분석 전체 데이터 표. 좁은 화면에서는 이 영역을 가로로 이동할 수 있습니다.">
+    <table class="data-table" id="data-table"><caption>원본 Excel [정량 교차분석] · 자료 기준일 2026. 11. 24.</caption><thead><tr><th scope="col" aria-sort="ascending"><button type="button" data-sort="ID">ID <span aria-hidden="true">↑</span></button></th><th scope="col" aria-sort="none"><button type="button" data-sort="분류">분류 <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button type="button" data-sort="지표">지표 <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button type="button" data-sort="수치">수치·단위 <span aria-hidden="true">↕</span></button></th><th scope="col">상태</th><th scope="col">출처·원본 상세</th></tr></thead><tbody id="data-body"><tr data-id="Q001"><td class="mono">Q001</td><td>분석 대상</td><th scope="row">보고서 수</th><td class="value">1<small>건</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>정량 분석 최종본 서두</dd><dt>해석 제한</dt><dd>원본 공란</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">정량 분석 최종본 서두</small></td></tr>
+<tr data-id="Q002"><td class="mono">Q002</td><td>분석 대상</td><th scope="row">발표자료 수</th><td class="value">1<small>건</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>정량 분석 최종본 서두</dd><dt>해석 제한</dt><dd>원본 공란</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">정량 분석 최종본 서두</small></td></tr>
+<tr data-id="Q003"><td class="mono">Q003</td><td>분석 대상</td><th scope="row">발표자료 슬라이드 수</th><td class="value">8<small>장</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>발표자료 1~8번</dd><dt>해석 제한</dt><dd>원본 공란</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">발표자료 1~8번</small></td></tr>
+<tr data-id="Q004"><td class="mono">Q004</td><td>연령</td><th scope="row">중년 성묘 하한</th><td class="value">7<small>세</small></td><td>일치</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>7~10세</dd><dt>발표자료 내용</dt><dd>7~10세</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-1; 발표자료 3번</dd><dt>해석 제한</dt><dd>7세 포함</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-1; 발표자료 3번</small></td></tr>
+<tr data-id="Q005"><td class="mono">Q005</td><td>연령</td><th scope="row">중년 성묘 상한</th><td class="value">10<small>세</small></td><td>일치</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>7~10세</dd><dt>발표자료 내용</dt><dd>7~10세</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-1; 발표자료 3번</dd><dt>해석 제한</dt><dd>10세 포함</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-1; 발표자료 3번</small></td></tr>
+<tr data-id="Q006"><td class="mono">Q006</td><td>연령</td><th scope="row">노령묘 경계</th><td class="value">10<small>세</small></td><td>본문 일치·표시 모호</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>10세 초과</dd><dt>발표자료 내용</dt><dd>본문 10세 초과; 표시 10+</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-1; 발표자료 3번</dd><dt>해석 제한</dt><dd>경계값 10은 제외; 10+를 10세 이상으로 해석하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-1; 발표자료 3번</small></td></tr>
+<tr data-id="Q007"><td class="mono">Q007</td><td>연령</td><th scope="row">추가 관리 참고 대상 경계</th><td class="value">15<small>세</small></td><td>명칭 추가·표시 모호</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>노령묘 중 15세 초과</dd><dt>발표자료 내용</dt><dd>초고령묘; 본문 15세 초과; 표시 15+</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-1; 발표자료 3번</dd><dt>해석 제한</dt><dd>경계값 15는 제외; 10세 초과 집단의 하위 범위로 중복 합산 금지</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-1; 발표자료 3번</small></td></tr>
+<tr data-id="Q008"><td class="mono">Q008</td><td>돌봄 단계</td><th scope="row">생애 말기의 연령 조건</th><td class="value">수치 미기재</td><td>설명 축약</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>모든 연령에서 가능한 별도 돌봄 단계</dd><dt>발표자료 내용</dt><dd>6번에서 설명; 3번에서는 15세 초과 항목과 연결</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-1; 발표자료 3·6번</dd><dt>해석 제한</dt><dd>고정 연령 수치 산출 불가</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-1; 발표자료 3·6번</small></td></tr>
+<tr data-id="Q009"><td class="mono">Q009</td><td>진찰 주기</td><th scope="row">중년 성묘 최소 진찰 빈도</th><td class="value">1<small>회/년</small></td><td>일치</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>7~10세</dd><dt>보고서 내용</dt><dd>최소 연 1회</dd><dt>발표자료 내용</dt><dd>최소 연 1회</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-1; 발표자료 3번</dd><dt>해석 제한</dt><dd>진찰 빈도이며 검사 횟수 아님</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-1; 발표자료 3번</small></td></tr>
+<tr data-id="Q010"><td class="mono">Q010</td><td>진찰 주기</td><th scope="row">노령묘 진찰 간격</th><td class="value">6<small>개월</small></td><td>일치</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>10세 초과</dd><dt>보고서 내용</dt><dd>최소 6개월마다</dd><dt>발표자료 내용</dt><dd>최소 6개월마다</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-1; 발표자료 3번</dd><dt>해석 제한</dt><dd>개체 상태에 따라 더 짧게 조정 가능</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-1; 발표자료 3번</small></td></tr>
+<tr data-id="Q011"><td class="mono">Q011</td><td>진찰 주기</td><th scope="row">15세 초과 추가 관리 참고 간격</th><td class="value">4<small>개월</small></td><td>수치 일치·조건과 권고 강도 차이</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>보고서: 건강한 15세 초과</dd><dt>보고서 내용</dt><dd>약 4개월 간격 참고</dd><dt>발표자료 내용</dt><dd>건강 상태에 따라 약 4개월 간격 권장</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-1; 발표자료 3번</dd><dt>해석 제한</dt><dd>추가 관리 참고 기준; 실제 진찰 계획은 개체별 결정</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-1; 발표자료 3번</small></td></tr>
+<tr data-id="Q012"><td class="mono">Q012</td><td>연간 환산</td><th scope="row">노령묘 연간 진찰 환산</th><td class="value">2<small>회/년</small></td><td>최소 빈도 수준의 단순 환산</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>최소 6개월마다</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>12 ÷ 6</dd><dt>근거 위치</dt><dd>정량 분석 최종본 2.3</dd><dt>해석 제한</dt><dd>실제 내원·검사 횟수 또는 관리 효과 배수 아님</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">정량 분석 최종본 2.3</small></td></tr>
+<tr data-id="Q013"><td class="mono">Q013</td><td>연간 환산</td><th scope="row">15세 초과 연간 진찰 환산</th><td class="value">3<small>회/년</small></td><td>약; 단순 환산</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>약 4개월 간격 참고</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>12 ÷ 4</dd><dt>근거 위치</dt><dd>정량 분석 최종본 2.3</dd><dt>해석 제한</dt><dd>건강한 15세 초과 대상 참고; 실제 내원·검사 횟수 아님</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">정량 분석 최종본 2.3</small></td></tr>
+<tr data-id="Q014"><td class="mono">Q014</td><td>관찰 영역 요약</td><th scope="row">보고서 관찰 영역 수</th><td class="value">7<small>개</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-2 표 2</dd><dt>해석 제한</dt><dd>원본 공란</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-2 표 2</small></td></tr>
+<tr data-id="Q015"><td class="mono">Q015</td><td>관찰 영역 요약</td><th scope="row">발표자료 대응 영역 수</th><td class="value">6<small>개</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>발표자료 4번</dd><dt>해석 제한</dt><dd>보고서 7개 영역을 기준으로 대응 주제 존재 여부 집계</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">발표자료 4번</small></td></tr>
+<tr data-id="Q016"><td class="mono">Q016</td><td>관찰 영역 요약</td><th scope="row">관찰 영역 주제 대응률</th><td class="value">85.7<small>%</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>6</dd><dt>분모</dt><dd>7</dd><dt>산출 기준</dt><dd>6 ÷ 7 × 100; 소수 둘째 자리에서 반올림하여 소수 첫째 자리까지 표시</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-2 표 2; 발표자료 4번</dd><dt>해석 제한</dt><dd>세부 내용 보존율·의학적 정확도·돌봄 효과를 의미하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-2 표 2; 발표자료 4번</small></td></tr>
+<tr data-id="Q017"><td class="mono">Q017</td><td>관찰 영역 요약</td><th scope="row">별도 대응 항목 없는 영역 수</th><td class="value">1<small>개</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-2 표 2; 발표자료 4번</dd><dt>해석 제한</dt><dd>심혈관·호흡; 호흡 곤란은 6번 응급 신호에 포함</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-2 표 2; 발표자료 4번</small></td></tr>
+<tr data-id="Q018"><td class="mono">Q018</td><td>관찰 영역 요약</td><th scope="row">별도 대응 항목 없는 영역 비율</th><td class="value">14.3<small>%</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>1</dd><dt>분모</dt><dd>7</dd><dt>산출 기준</dt><dd>1 ÷ 7 × 100; 소수 둘째 자리에서 반올림하여 소수 첫째 자리까지 표시</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-2 표 2; 발표자료 4번</dd><dt>해석 제한</dt><dd>발표자료 전체의 누락률을 의미하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-2 표 2; 발표자료 4번</small></td></tr>
+<tr data-id="Q019"><td class="mono">Q019</td><td>관찰 영역 상세</td><th scope="row">체중·근육</th><td class="value">1<small>존재 여부(1=있음; 0=없음)</small></td><td>주제 대응</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>체중·근육</dd><dt>발표자료 내용</dt><dd>체중·근육</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-2 표 2; 발표자료 4번</dd><dt>해석 제한</dt><dd>구체적 진료 평가 항목 대부분 생략; 주제 존재 여부만 집계</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-2 표 2; 발표자료 4번</small></td></tr>
+<tr data-id="Q020"><td class="mono">Q020</td><td>관찰 영역 상세</td><th scope="row">음수·배설 / 신장</th><td class="value">1<small>존재 여부(1=있음; 0=없음)</small></td><td>주제 대응</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>음수·배설 / 신장</dd><dt>발표자료 내용</dt><dd>신장·배설</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-2 표 2; 발표자료 4번</dd><dt>해석 제한</dt><dd>증가 중심 표현; 구토·식욕 변화 생략</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-2 표 2; 발표자료 4번</small></td></tr>
+<tr data-id="Q021"><td class="mono">Q021</td><td>관찰 영역 상세</td><th scope="row">점프·통증 / 관절</th><td class="value">1<small>존재 여부(1=있음; 0=없음)</small></td><td>주제 대응</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>점프·통증 / 관절</dd><dt>발표자료 내용</dt><dd>관절·통증</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-2 표 2; 발표자료 4번</dd><dt>해석 제한</dt><dd>화장실 사용 변화 생략</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-2 표 2; 발표자료 4번</small></td></tr>
+<tr data-id="Q022"><td class="mono">Q022</td><td>관찰 영역 상세</td><th scope="row">식욕·체중 / 갑상선</th><td class="value">1<small>존재 여부(1=있음; 0=없음)</small></td><td>주제 대응</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>식욕·체중 / 갑상선</dd><dt>발표자료 내용</dt><dd>갑상선</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-2 표 2; 발표자료 4번</dd><dt>해석 제한</dt><dd>잘 먹는데 체중 감소를 식욕 증가와 체중 감소로 표현</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-2 표 2; 발표자료 4번</small></td></tr>
+<tr data-id="Q023"><td class="mono">Q023</td><td>관찰 영역 상세</td><th scope="row">심혈관·호흡</th><td class="value">0<small>존재 여부(1=있음; 0=없음)</small></td><td>별도 항목 없음</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>심혈관·호흡</dd><dt>발표자료 내용</dt><dd>별도 일상 관찰 항목 없음</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-2 표 2; 발표자료 4번</dd><dt>해석 제한</dt><dd>호흡 곤란은 6번 응급 신호에 포함</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-2 표 2; 발표자료 4번</small></td></tr>
+<tr data-id="Q024"><td class="mono">Q024</td><td>관찰 영역 상세</td><th scope="row">행동·감각·인지</th><td class="value">1<small>존재 여부(1=있음; 0=없음)</small></td><td>주제 대응</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>행동·감각·인지</dd><dt>발표자료 내용</dt><dd>행동·인지</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-2 표 2; 발표자료 4번</dd><dt>해석 제한</dt><dd>감각·상호작용 변화 축약</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-2 표 2; 발표자료 4번</small></td></tr>
+<tr data-id="Q025"><td class="mono">Q025</td><td>관찰 영역 상세</td><th scope="row">먹는 방식·구강</th><td class="value">1<small>존재 여부(1=있음; 0=없음)</small></td><td>주제 대응</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>먹는 방식·구강</dd><dt>발표자료 내용</dt><dd>구강 건강</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-2 표 2; 발표자료 4번</dd><dt>해석 제한</dt><dd>구체적 진료 평가 항목 대부분 생략; 주제 존재 여부만 집계</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-2 표 2; 발표자료 4번</small></td></tr>
+<tr data-id="Q026"><td class="mono">Q026</td><td>기록 구성 요약</td><th scope="row">보고서 기준 기록 구성 수</th><td class="value">4<small>개</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅲ-2</dd><dt>해석 제한</dt><dd>원본 공란</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅲ-2</small></td></tr>
+<tr data-id="Q027"><td class="mono">Q027</td><td>기록 구성 요약</td><th scope="row">발표자료 반영 기록 구성 수</th><td class="value">4<small>개</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>발표자료 7번</dd><dt>해석 제한</dt><dd>원본 공란</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">발표자료 7번</small></td></tr>
+<tr data-id="Q028"><td class="mono">Q028</td><td>기록 구성 요약</td><th scope="row">기록 구성 항목 반영률</th><td class="value">100<small>%</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>돌봄 기록장 적용안은 기획 제안이며, 보호자 사용성과 진료 현장 활용성 검증은 향후 과제</dd><dt>발표자료 내용</dt><dd>2번: 변화의 시작과 경과를 과학적으로 파악; 8번: 수의사와의 전문 상담 시 핵심 데이터</dd><dt>분자</dt><dd>4</dd><dt>분모</dt><dd>4</dd><dt>산출 기준</dt><dd>4 ÷ 4 × 100</dd><dt>근거 위치</dt><dd>보고서 Ⅲ-2·Ⅳ; 발표자료 2·7·8번; 정량 분석 최종본 4·7·9</dd><dt>해석 제한</dt><dd>구성 항목 존재 여부; 순차적인 4단계 또는 효과 검증을 의미하지 않음; 발표자료의 해당 표현을 검증된 건강 개선·진료 효과로 해석할 수 없음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅲ-2·Ⅳ; 발표자료 2·7·8번; 정량 분석 최종본 4·7·9</small></td></tr>
+<tr data-id="Q029"><td class="mono">Q029</td><td>기록 구성 상세</td><th scope="row">평소 기록</th><td class="value">1<small>존재 여부(1=있음; 0=없음)</small></td><td>구성 반영</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>포함</dd><dt>발표자료 내용</dt><dd>포함</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅲ-2; 발표자료 7번</dd><dt>해석 제한</dt><dd>측정 방법·주식·좋아하는 활동 축약; 사용성과 진료 활용성은 향후 검증 과제</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅲ-2; 발표자료 7번</small></td></tr>
+<tr data-id="Q030"><td class="mono">Q030</td><td>기록 구성 상세</td><th scope="row">변화 기록</th><td class="value">1<small>존재 여부(1=있음; 0=없음)</small></td><td>구성 반영</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>포함</dd><dt>발표자료 내용</dt><dd>포함</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅲ-2; 발표자료 7번</dd><dt>해석 제한</dt><dd>사진·영상 촬영일과 상황 축약; 사용성과 진료 활용성은 향후 검증 과제</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅲ-2; 발표자료 7번</small></td></tr>
+<tr data-id="Q031"><td class="mono">Q031</td><td>기록 구성 상세</td><th scope="row">진료 후 기록</th><td class="value">1<small>존재 여부(1=있음; 0=없음)</small></td><td>구성 반영</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>포함</dd><dt>발표자료 내용</dt><dd>포함</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅲ-2; 발표자료 7번</dd><dt>해석 제한</dt><dd>진료기관·진단 불확실성·검사 날짜와 단위·재연락 징후 축약; 사용성과 진료 활용성은 향후 검증 과제</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅲ-2; 발표자료 7번</small></td></tr>
+<tr data-id="Q032"><td class="mono">Q032</td><td>기록 구성 상세</td><th scope="row">마지막 돌봄 별책</th><td class="value">1<small>존재 여부(1=있음; 0=없음)</small></td><td>구성 반영</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>포함</dd><dt>발표자료 내용</dt><dd>포함</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅲ-2; 발표자료 7번</dd><dt>해석 제한</dt><dd>힘든 행동·연락 방법·편지 봉투 구성 축약; 사용성과 진료 활용성은 향후 검증 과제</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅲ-2; 발표자료 7번</small></td></tr>
+<tr data-id="Q033"><td class="mono">Q033</td><td>응급 신호 요약</td><th scope="row">보고서 주요 응급 신호 예시 수</th><td class="value">4<small>개</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-4</dd><dt>해석 제한</dt><dd>모든 응급 상황의 총개수가 아님</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-4</small></td></tr>
+<tr data-id="Q034"><td class="mono">Q034</td><td>응급 신호 요약</td><th scope="row">보고서 예시 중 발표자료 반영 수</th><td class="value">4<small>개</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-4; 발표자료 6번</dd><dt>해석 제한</dt><dd>원본 공란</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-4; 발표자료 6번</small></td></tr>
+<tr data-id="Q035"><td class="mono">Q035</td><td>응급 신호 요약</td><th scope="row">보고서 응급 예시 항목 반영률</th><td class="value">100<small>%</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>4</dd><dt>분모</dt><dd>4</dd><dt>산출 기준</dt><dd>4 ÷ 4 × 100</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-4; 발표자료 6번</dd><dt>해석 제한</dt><dd>지정된 4개 예시의 존재 여부만 집계</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-4; 발표자료 6번</small></td></tr>
+<tr data-id="Q036"><td class="mono">Q036</td><td>응급 신호 요약</td><th scope="row">발표자료 응급 신호 목록 수</th><td class="value">5<small>개</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>발표자료 6번</dd><dt>해석 제한</dt><dd>원본 공란</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">발표자료 6번</small></td></tr>
+<tr data-id="Q037"><td class="mono">Q037</td><td>응급 신호 요약</td><th scope="row">응급·상담 목록 분류 차이 수</th><td class="value">1<small>개</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-4; 발표자료 5·6번</dd><dt>해석 제한</dt><dd>식욕 저하; 보고서는 즉시 수의사 상담으로 별도 설명</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-4; 발표자료 5·6번</small></td></tr>
+<tr data-id="Q038"><td class="mono">Q038</td><td>응급 신호 상세</td><th scope="row">호흡 곤란</th><td class="value">1<small>존재 여부(1=있음; 0=없음)</small></td><td>예시 반영</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>응급 진료가 필요한 변화</dd><dt>발표자료 내용</dt><dd>응급 신호</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-4; 발표자료 6번</dd><dt>해석 제한</dt><dd>개구 호흡은 발표자료에서 추가 구체화</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-4; 발표자료 6번</small></td></tr>
+<tr data-id="Q039"><td class="mono">Q039</td><td>응급 신호 상세</td><th scope="row">갑작스러운 쓰러짐</th><td class="value">1<small>존재 여부(1=있음; 0=없음)</small></td><td>예시 반영</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>응급 진료가 필요한 변화</dd><dt>발표자료 내용</dt><dd>응급 신호</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-4; 발표자료 6번</dd><dt>해석 제한</dt><dd>의식 저하는 발표자료에서 추가 구체화</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-4; 발표자료 6번</small></td></tr>
+<tr data-id="Q040"><td class="mono">Q040</td><td>응급 신호 상세</td><th scope="row">사지 사용 불능</th><td class="value">1<small>존재 여부(1=있음; 0=없음)</small></td><td>예시 반영</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>응급 진료가 필요한 변화</dd><dt>발표자료 내용</dt><dd>응급 신호</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-4; 발표자료 6번</dd><dt>해석 제한</dt><dd>마비 증상은 발표자료에서 추가 구체화</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-4; 발표자료 6번</small></td></tr>
+<tr data-id="Q041"><td class="mono">Q041</td><td>응급 신호 상세</td><th scope="row">소변을 보지 못함</th><td class="value">1<small>존재 여부(1=있음; 0=없음)</small></td><td>예시 반영</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>응급 진료가 필요한 변화</dd><dt>발표자료 내용</dt><dd>응급 신호</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-4; 발표자료 6번</dd><dt>해석 제한</dt><dd>원본 공란</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-4; 발표자료 6번</small></td></tr>
+<tr data-id="Q042"><td class="mono">Q042</td><td>응급 신호 상세</td><th scope="row">식욕의 현격한 감소 또는 절식</th><td class="value">1<small>분류 차이 여부(1=있음; 0=없음)</small></td><td>분류 차이</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>즉시 수의사 상담</dd><dt>발표자료 내용</dt><dd>6번 응급 신호; 5번 즉시 의료 상담 안내</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-4; 발표자료 5·6번</dd><dt>해석 제한</dt><dd>발표자료에도 즉시 상담 안내가 있음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-4; 발표자료 5·6번</small></td></tr>
+<tr data-id="Q043"><td class="mono">Q043</td><td>식욕부진 시간</td><th scope="row">성묘 식욕부진 영향 관련 시간</th><td class="value">24<small>시간</small></td><td>보고서에만 명시</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>약 24시간만 지속돼도 심각한 영향을 줄 수 있음</dd><dt>발표자료 내용</dt><dd>시간 정보 없음</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-4; 발표자료 5·6번</dd><dt>해석 제한</dt><dd>기다려도 되는 시간이 아님; 먹지 않거나 섭취량이 뚜렷하게 줄면 즉시 상담이라는 원문 설명 유지</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-4; 발표자료 5·6번</small></td></tr>
+<tr data-id="Q044"><td class="mono">Q044</td><td>출처 집계</td><th scope="row">보고서 입력 자료 목록 수</th><td class="value">2<small>목록 항목</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 붙임 1</dd><dt>해석 제한</dt><dd>원본 공란</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 붙임 1</small></td></tr>
+<tr data-id="Q045"><td class="mono">Q045</td><td>출처 집계</td><th scope="row">보고서 보완 확인 자료 목록 수</th><td class="value">11<small>목록 항목</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 붙임 2</dd><dt>해석 제한</dt><dd>원본 공란</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 붙임 2</small></td></tr>
+<tr data-id="Q046"><td class="mono">Q046</td><td>출처 집계</td><th scope="row">보고서 두 자료 목록 합계</th><td class="value">13<small>목록 항목</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>2 + 11</dd><dt>근거 위치</dt><dd>보고서 붙임 1·2</dd><dt>해석 제한</dt><dd>독립 연구 13건으로 해석하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 붙임 1·2</small></td></tr>
+<tr data-id="Q047"><td class="mono">Q047</td><td>출처 집계</td><th scope="row">발표자료 명시 고유 지침명 수</th><td class="value">3<small>지침 명칭</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>발표자료 3·6번</dd><dt>해석 제한</dt><dd>보고서 목록 수와 집계 단위가 달라 출처 보존율 계산 금지; 실제 명칭과 표기 슬라이드는 지침명 상세 행 참조</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">발표자료 3·6번</small></td></tr>
+<tr data-id="Q048"><td class="mono">Q048</td><td>출처 집계</td><th scope="row">출처명 표기 슬라이드 수</th><td class="value">2<small>장</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>발표자료 3·6번</dd><dt>해석 제한</dt><dd>원본 공란</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">발표자료 3·6번</small></td></tr>
+<tr data-id="Q049"><td class="mono">Q049</td><td>출처 집계</td><th scope="row">출처명 표기 페이지 비율</th><td class="value">25<small>%</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>2</dd><dt>분모</dt><dd>8</dd><dt>산출 기준</dt><dd>2 ÷ 8 × 100</dd><dt>근거 위치</dt><dd>발표자료 1~8번</dd><dt>해석 제한</dt><dd>근거가 확보된 내용의 비율 아님; 6번의 응급 신호 관련 Cornell 자료는 표기되지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">발표자료 1~8번</small></td></tr>
+<tr data-id="Q050"><td class="mono">Q050</td><td>검토 항목</td><th scope="row">보고서 근거·표현 검토 항목 수</th><td class="value">6<small>개</small></td><td>집계</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅲ-1</dd><dt>해석 제한</dt><dd>수정 완료·일부 확인·추가 검증 필요가 혼재; 모두 미검증 항목으로 계산하지 않음; 항목별 내용과 상태는 검토 항목 상세 행 참조</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅲ-1</small></td></tr>
+<tr data-id="Q051"><td class="mono">Q051</td><td>산출 불가</td><th scope="row">국내 중년·노령묘 개체 수·비율</th><td class="value">확인 불가</td><td>산출 불가</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>정량 분석 최종본 9</dd><dt>해석 제한</dt><dd>고양이별 모집단·표본 자료 부족; 수치 공란은 0이 아님</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">정량 분석 최종본 9</small></td></tr>
+<tr data-id="Q052"><td class="mono">Q052</td><td>산출 불가</td><th scope="row">질환별 유병률</th><td class="value">확인 불가</td><td>산출 불가</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>정량 분석 최종본 9</dd><dt>해석 제한</dt><dd>조사 대상 수·질환별 발생 건수 없음; 수치 공란은 0이 아님</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">정량 분석 최종본 9</small></td></tr>
+<tr data-id="Q053"><td class="mono">Q053</td><td>산출 불가</td><th scope="row">기록장 건강 개선 효과</th><td class="value">확인 불가</td><td>산출 불가</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>돌봄 기록장 적용안은 기획 제안이며, 보호자 사용성과 진료 현장 활용성 검증은 향후 과제</dd><dt>발표자료 내용</dt><dd>2번: 변화의 시작과 경과를 과학적으로 파악; 8번: 수의사와의 전문 상담 시 핵심 데이터</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅲ-2·Ⅳ; 발표자료 2·7·8번; 정량 분석 최종본 4·7·9</dd><dt>해석 제한</dt><dd>사용 전후 비교 자료 없음; 수치 공란은 0이 아님; 발표자료의 해당 표현을 검증된 건강 개선·진료 효과로 해석할 수 없음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅲ-2·Ⅳ; 발표자료 2·7·8번; 정량 분석 최종본 4·7·9</small></td></tr>
+<tr data-id="Q054"><td class="mono">Q054</td><td>산출 불가</td><th scope="row">기록장 구매 의향·시장 수요</th><td class="value">확인 불가</td><td>산출 불가</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>정량 분석 최종본 9</dd><dt>해석 제한</dt><dd>소비자 설문·구매 자료 없음; 수치 공란은 0이 아님</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">정량 분석 최종본 9</small></td></tr>
+<tr data-id="Q055"><td class="mono">Q055</td><td>산출 불가</td><th scope="row">평균 돌봄 비용·시간</th><td class="value">확인 불가</td><td>산출 불가</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>정량 분석 최종본 9</dd><dt>해석 제한</dt><dd>실제 측정 자료 없음; 수치 공란은 0이 아님</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">정량 분석 최종본 9</small></td></tr>
+<tr data-id="Q056"><td class="mono">Q056</td><td>산출 불가</td><th scope="row">문서 전체 의학적 정확도</th><td class="value">확인 불가</td><td>산출 불가</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>정량 분석 최종본 9</dd><dt>해석 제한</dt><dd>전체 주장 외부 원문 검증·전문 검토 미실시; 수치 공란은 0이 아님</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">정량 분석 최종본 9</small></td></tr>
+<tr data-id="Q057"><td class="mono">Q057</td><td>계산 제외 참고값</td><th scope="row">원자료의 10세 이상 관련 수치</th><td class="value">38.3<small>%</small></td><td>계산 제외</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>반려동물 가구 관련 수치로 서술됨. 모집단·표본·고양이별 분리 수치 추가 확인 필요</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅲ-1; 정량 분석 최종본 9</dd><dt>해석 제한</dt><dd>중년·노령묘 비율이나 시장 규모 계산에 사용하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅲ-1; 정량 분석 최종본 9</small></td></tr>
+<tr data-id="Q058"><td class="mono">Q058</td><td>계산 제외 참고값</td><th scope="row">원자료의 8세 이상 관련 수치</th><td class="value">52.4<small>%</small></td><td>계산 제외</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>반려동물 가구 관련 수치로 서술됨. 모집단·표본·고양이별 분리 수치 추가 확인 필요</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅲ-1; 정량 분석 최종본 9</dd><dt>해석 제한</dt><dd>중년·노령묘 비율이나 시장 규모 계산에 사용하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅲ-1; 정량 분석 최종본 9</small></td></tr>
+<tr data-id="Q059"><td class="mono">Q059</td><td>지표 사용 제한</td><th scope="row">전체 정확도·완전성 종합 점수</th><td class="value">수치 미기재</td><td>산출하지 않음</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원본 공란</dd><dt>발표자료 내용</dt><dd>원본 공란</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>정량 분석 최종본 1·8·9</dd><dt>해석 제한</dt><dd>서로 다른 집계 단위의 지표 합산·평균 금지; 외부 원문 의학적 재검증은 분석 범위 밖; 추가된 정성 비교 행을 독립적인 오류 건수로 합산하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">정량 분석 최종본 1·8·9</small></td></tr>
+<tr data-id="Q060"><td class="mono">Q060</td><td>검토 항목 상세</td><th scope="row">통계의 적용 범위</th><td class="value">수치 미기재</td><td>추가 확인 필요</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>10세 이상38.3%·8세 이상52.4%는 반려동물 가구 관련 수치로 서술됨. 모집단·표본·고양이별 분리 수치 추가 확인 필요</dd><dt>발표자료 내용</dt><dd>해당 통계 수치 미수록</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅲ-1; 정량 분석 최종본 6.2·9</dd><dt>해석 제한</dt><dd>국내 중년·노령묘 비율·시장 규모 계산에 사용하지 않음; 세부 주장 미수록만으로 발표자료 오류로 판단하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅲ-1; 정량 분석 최종본 6.2·9</small></td></tr>
+<tr data-id="Q061"><td class="mono">Q061</td><td>검토 항목 상세</td><th scope="row">영양·근육 해석</th><td class="value">수치 미기재</td><td>수의학적 검토 필요</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원자료의 MCS 등급별 설명과 질환·예후 연결은 수의학적 검토 필요. 체중·BCS·MCS와 진찰·검사 결과를 함께 검토</dd><dt>발표자료 내용</dt><dd>체중·체형·근육 상태 변화 기록은 포함; MCS 등급별 해석은 미수록</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅲ-1; 발표자료 5번; 정량 분석 최종본 6.2</dd><dt>해석 제한</dt><dd>수의학적 타당성을 이번 CSV 수정으로 검증한 것이 아님</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅲ-1; 발표자료 5번; 정량 분석 최종본 6.2</small></td></tr>
+<tr data-id="Q062"><td class="mono">Q062</td><td>검토 항목 상세</td><th scope="row">FGF23 적용 조건</th><td class="value">수치 미기재</td><td>시점 설명 보완·세부 조건 추가 확인 필요</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>관련 권고는 2023년 치료 지침에 이미 반영됨. 원자료의 2026년 신규 강조 서술은 시점 보완 필요. 병기·검사 조건과 세부 적용 기준 추가 확인 필요</dd><dt>발표자료 내용</dt><dd>관련 세부 주장 미수록</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅲ-1; 정량 분석 최종본 6.2</dd><dt>해석 제한</dt><dd>보고서에 기재된 확인 상태를 옮긴 것임; 세부 투약·식이 기준을 새로 확정하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅲ-1; 정량 분석 최종본 6.2</small></td></tr>
+<tr data-id="Q063"><td class="mono">Q063</td><td>검토 항목 상세</td><th scope="row">갑상선 치료 용어</th><td class="value">수치 미기재</td><td>용어 구분하여 정리 완료</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>원자료의 방사성 요오드 제한 처방식을 요오드 제한 식이로 정리. 방사성 요오드 치료와 요오드 제한 식이는 별도 치료 선택지</dd><dt>발표자료 내용</dt><dd>치료 선택지 상세 미수록</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅲ-1; 정량 분석 최종본 6.2</dd><dt>해석 제한</dt><dd>추가 검증 필요 항목과 구분; 발표자료의 치료 설명 생략 자체를 오류로 단정하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅲ-1; 정량 분석 최종본 6.2</small></td></tr>
+<tr data-id="Q064"><td class="mono">Q064</td><td>검토 항목 상세</td><th scope="row">최신 치료제 정보</th><td class="value">수치 미기재</td><td>추가 검증 필요·국내 허가와 이용 가능 여부 확인불가</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>AIM/FeliAIM 승인 일정·임상 효과, 솔렌시아의 2026년 안전성 변경·약물 간 비교는 추가 검증 필요. 국내 허가·실제 이용 가능 여부 확인불가</dd><dt>발표자료 내용</dt><dd>관련 세부 주장 미수록</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅲ-1; 정량 분석 최종본 6.2</dd><dt>해석 제한</dt><dd>승인·효과·안전성에 대한 확정 정보로 해석하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅲ-1; 정량 분석 최종본 6.2</small></td></tr>
+<tr data-id="Q065"><td class="mono">Q065</td><td>검토 항목 상세</td><th scope="row">상세 치료 권고 확인 범위</th><td class="value">수치 미기재</td><td>개정 안내 일부 확인·상세 PDF 및 세부 조건 확인 제한</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>IRIS 공식 2026년 개정 안내에서 빈혈 관리 기준과 HIF-PH 억제제 치료 선택지 포함을 확인했다고 기재. 상세 PDF는 접근 오류로 미확인; 임계값·투약 조건 전문 검토 필요</dd><dt>발표자료 내용</dt><dd>관련 세부 주장 미수록</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅲ-1; 정량 분석 최종본 6.2</dd><dt>해석 제한</dt><dd>보고서에 기재된 확인 범위를 기록; 이번 수정에서 외부 원문을 재검증한 것은 아님</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅲ-1; 정량 분석 최종본 6.2</small></td></tr>
+<tr data-id="Q066"><td class="mono">Q066</td><td>지침명 상세</td><th scope="row">AAHA/AAFP 생애주기 지침(2021)</th><td class="value">수치 미기재</td><td>명칭 표기 확인</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>보고서 붙임 2 보완 확인 자료에 포함</dd><dt>발표자료 내용</dt><dd>3번 슬라이드에 해당 지침명 표기</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 붙임 2; 발표자료 3번; 정량 분석 최종본 6.1</dd><dt>해석 제한</dt><dd>Q047의 고유 지침명 3개를 구성하는 상세 행; 집계 수치에 중복 합산하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 붙임 2; 발표자료 3번; 정량 분석 최종본 6.1</small></td></tr>
+<tr data-id="Q067"><td class="mono">Q067</td><td>지침명 상세</td><th scope="row">AAFP 노령묘 관리 지침(2021)</th><td class="value">수치 미기재</td><td>명칭 표기 확인</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>보고서 붙임 2 보완 확인 자료에 포함</dd><dt>발표자료 내용</dt><dd>3번 슬라이드에 해당 지침명 표기</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 붙임 2; 발표자료 3번; 정량 분석 최종본 6.1</dd><dt>해석 제한</dt><dd>Q047의 고유 지침명 3개를 구성하는 상세 행; 집계 수치에 중복 합산하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 붙임 2; 발표자료 3번; 정량 분석 최종본 6.1</small></td></tr>
+<tr data-id="Q068"><td class="mono">Q068</td><td>지침명 상세</td><th scope="row">AAFP/IAAHPC 완화·호스피스 지침(2023)</th><td class="value">수치 미기재</td><td>명칭 표기 확인</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>보고서 붙임 2 보완 확인 자료에 포함</dd><dt>발표자료 내용</dt><dd>6번 슬라이드에 해당 지침명 표기</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 붙임 2; 발표자료 6번; 정량 분석 최종본 6.1</dd><dt>해석 제한</dt><dd>Q047의 고유 지침명 3개를 구성하는 상세 행; 집계 수치에 중복 합산하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 붙임 2; 발표자료 6번; 정량 분석 최종본 6.1</small></td></tr>
+<tr data-id="Q069"><td class="mono">Q069</td><td>진찰 주기 비교</td><th scope="row">생애 말기 진찰 주기</th><td class="value">수치 미기재</td><td>고정 수치로 비교 불가</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>생애 말기; 모든 연령에서 가능</dd><dt>보고서 내용</dt><dd>질환 상태·편안함·돌봄 목표에 맞춰 결정</dd><dt>발표자료 내용</dt><dd>개별 진찰 간격 제시 없음</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-1; 발표자료 3·6번; 정량 분석 최종본 2.2</dd><dt>해석 제한</dt><dd>수치 공란은 진찰 불필요 또는 0회를 의미하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-1; 발표자료 3·6번; 정량 분석 최종본 2.2</small></td></tr>
+<tr data-id="Q070"><td class="mono">Q070</td><td>생략·표현 변경 비교</td><th scope="row">검사 계획</th><td class="value">수치 미기재</td><td>검사 항목·개체별 선택 조건 축약</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>진찰·병력을 바탕으로 혈구·혈액화학·소변검사, 총 T4·혈압 등을 검토하며 필요한 추가 검사와 빈도는 개체별 결정</dd><dt>발표자료 내용</dt><dd>3번: 만성 질환 조기 발견을 위한 심화 검사 병행</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-1; 발표자료 3번; 정량 분석 최종본 7</dd><dt>해석 제한</dt><dd>문서 간 표현·상세 내용의 차이; 생략 자체를 의학적 오류로 단정하거나 독립 오류 건수로 합산하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-1; 발표자료 3번; 정량 분석 최종본 7</small></td></tr>
+<tr data-id="Q071"><td class="mono">Q071</td><td>생략·표현 변경 비교</td><th scope="row">만성 신장질환</th><td class="value">수치 미기재</td><td>상세 관리 설명 생략</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>안정된 상태의 반복 측정값으로 병기 검토; 단백뇨·혈압 세분화, 크레아티닌·SDMA 해석과 치료 반응에 따른 조정</dd><dt>발표자료 내용</dt><dd>4번: 신장·배설 관찰 주제는 포함; 병기·반복 측정·치료 반응 추적의 상세 설명 없음</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-2; 발표자료 4번; 정량 분석 최종본 7</dd><dt>해석 제한</dt><dd>문서 간 표현·상세 내용의 차이; 생략 자체를 의학적 오류로 단정하거나 독립 오류 건수로 합산하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-2; 발표자료 4번; 정량 분석 최종본 7</small></td></tr>
+<tr data-id="Q072"><td class="mono">Q072</td><td>생략·표현 변경 비교</td><th scope="row">갑상선기능항진증</th><td class="value">수치 미기재</td><td>치료·추적 설명 생략</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>약물·방사성 요오드·수술·식이 치료를 개체 상태에 맞게 검토; 치료 중 갑상선·신장 기능 및 부작용 추적</dd><dt>발표자료 내용</dt><dd>4번: 갑상선 관련 생활 변화 관찰은 포함; 치료 선택지와 치료 중 추적 설명 없음</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-2; 발표자료 4번; 정량 분석 최종본 7</dd><dt>해석 제한</dt><dd>문서 간 표현·상세 내용의 차이; 생략 자체를 의학적 오류로 단정하거나 독립 오류 건수로 합산하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-2; 발표자료 4번; 정량 분석 최종본 7</small></td></tr>
+<tr data-id="Q073"><td class="mono">Q073</td><td>생략·표현 변경 비교</td><th scope="row">영양 관리</th><td class="value">수치 미기재</td><td>구체적 검토 내용 축약</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>신장 처방식과 단백질·인 조정, 보충제의 필요성·적용 범위를 담당 수의사와 검토</dd><dt>발표자료 내용</dt><dd>5번: 동반질환에 따른 식이 검토 및 처방식·보충제 상담 안내; 단백질·인 조정 상세는 없음</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-3; 발표자료 5번; 정량 분석 최종본 7</dd><dt>해석 제한</dt><dd>문서 간 표현·상세 내용의 차이; 생략 자체를 의학적 오류로 단정하거나 독립 오류 건수로 합산하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-3; 발표자료 5번; 정량 분석 최종본 7</small></td></tr>
+<tr data-id="Q074"><td class="mono">Q074</td><td>생략·표현 변경 비교</td><th scope="row">환경 관리의 안정성</th><td class="value">수치 미기재</td><td>일부 환경 관리 설명 생략</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>감각·인지 변화가 있으면 주요 자원 위치와 일과를 안정적으로 유지</dd><dt>발표자료 내용</dt><dd>5번: 자원 접근성과 환경 변경 후 반응 기록은 포함; 위치·일과의 안정적 유지 설명 없음</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-3; 발표자료 5번; 정량 분석 최종본 7</dd><dt>해석 제한</dt><dd>문서 간 표현·상세 내용의 차이; 생략 자체를 의학적 오류로 단정하거나 독립 오류 건수로 합산하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-3; 발표자료 5번; 정량 분석 최종본 7</small></td></tr>
+<tr data-id="Q075"><td class="mono">Q075</td><td>생략·표현 변경 비교</td><th scope="row">환경 조정 표현</th><td class="value">수치 미기재</td><td>검토에서 실행 표현으로 강화</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>낮은 입구의 화장실과 계단·경사로를 검토</dd><dt>발표자료 내용</dt><dd>5번: 입구가 낮은 화장실 교체; 계단·경사로 설치</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-3; 발표자료 5번; 정량 분석 최종본 7</dd><dt>해석 제한</dt><dd>문서 간 표현·상세 내용의 차이; 생략 자체를 의학적 오류로 단정하거나 독립 오류 건수로 합산하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-3; 발표자료 5번; 정량 분석 최종본 7</small></td></tr>
+<tr data-id="Q076"><td class="mono">Q076</td><td>생략·표현 변경 비교</td><th scope="row">완화 돌봄 목표 재논의</th><td class="value">수치 미기재</td><td>추세에 따른 목표 재논의 설명 축약</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>편안한 시간과 힘든 시간의 추세를 공유하고 치료 목표를 재논의</dd><dt>발표자료 내용</dt><dd>6번: 의료진과 돌봄 목표·연락망 사전 공유 중심</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅱ-4; 발표자료 6번; 정량 분석 최종본 7</dd><dt>해석 제한</dt><dd>문서 간 표현·상세 내용의 차이; 생략 자체를 의학적 오류로 단정하거나 독립 오류 건수로 합산하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅱ-4; 발표자료 6번; 정량 분석 최종본 7</small></td></tr>
+<tr data-id="Q077"><td class="mono">Q077</td><td>향후 과제 비교</td><th scope="row">돌봄 기록장 검증 대상·평가 항목</th><td class="value">수치 미기재</td><td>검증 계획의 대상·평가 항목 축약</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>중년·노령묘 보호자와 진료 관계자를 대상으로 기록 부담과 상담 활용성을 확인</dd><dt>발표자료 내용</dt><dd>8번: 보호자 대상 사용성 검증; 진료 관계자 참여·기록 부담·상담 활용성 평가는 명시되지 않음</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅳ; 발표자료 8번; 정량 분석 최종본 7</dd><dt>해석 제한</dt><dd>계획 설명 차이이며 실제 검증 실패를 의미하지 않음; 수치 공란은 대상자 수가 제시되지 않았기 때문</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅳ; 발표자료 8번; 정량 분석 최종본 7</small></td></tr>
+<tr data-id="Q078"><td class="mono">Q078</td><td>향후 과제 비교</td><th scope="row">향후 근거 보완</th><td class="value">수치 미기재</td><td>독립 과제 미제시</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail"><dt>대상 조건</dt><dd>원본 공란</dd><dt>보고서 내용</dt><dd>국내 고양이 연령별 통계·최신 치료제 주장·세부 치료 기준을 원문으로 확인하고 근거 목록 갱신</dd><dt>발표자료 내용</dt><dd>8번: 수의학 전문가 심층 검토는 포함; 해당 원문 확인·근거 보완은 독립 과제로 제시되지 않음</dd><dt>분자</dt><dd>원본 공란</dd><dt>분모</dt><dd>원본 공란</dd><dt>산출 기준</dt><dd>원본 공란</dd><dt>근거 위치</dt><dd>보고서 Ⅳ; 발표자료 8번; 정량 분석 최종본 7</dd><dt>해석 제한</dt><dd>계획 설명의 생략·축약; 실제 검토 미실시 또는 의학적 오류로 단정하지 않음</dd><dt>원자료 기준일</dt><dd>2026-11-24</dd></dl></details><small class="source">보고서 Ⅳ; 발표자료 8번; 정량 분석 최종본 7</small></td></tr></tbody></table>
+   </div>
+   <p class="source">빈 수치는 0으로 바꾸지 않습니다. ‘수치 미기재’에는 정성 비교·고정 수치 산출 불가 등이 포함됩니다. ‘산출 불가’ 항목은 수치가 확인 불가한 상태입니다. 계산 제외 참고값 Q057·Q058은 원문 보존을 위해 표에만 제시합니다.</p>
+  </article>
+ </section>
+ <section id="care" aria-labelledby="care-title">
+  <div class="section-head"><div><h2 id="care-title" tabindex="-1">중년·노령묘 돌봄 및 관리</h2><p>보고서에서 확인되는 관리 원칙과 보호자의 관찰 항목</p></div></div>
+  <div class="grid">
+   <article class="card third stage"><h3>중년 성묘</h3><p class="stage-num">7~10<small>세</small></p><p>최소 연 1회 진찰. 검사 항목과 빈도는 개체별로 결정합니다.</p><p class="source">10세 포함 · 보고서 Ⅱ-1<br>Q004·Q005·Q009 / <a href="#ref-1">AAHA/AAFP 2021</a></p></article>
+   <article class="card third stage"><h3>노령묘</h3><p class="stage-num">10<small>세 초과</small></p><p>최소 6개월마다 진찰. 건강한 15세 초과는 약 4개월 간격의 추가 관리 기준을 참고합니다.</p><p class="source">10세 제외 · 보고서 Ⅱ-1<br>Q006·Q010·Q011 / <a href="#ref-4">AAFP 2021</a></p></article>
+   <article class="card third stage"><h3>생애 말기</h3><p class="stage-num"><small>모든 연령에서 가능</small></p><p>질환 상태·편안함·돌봄 목표에 맞춰 진찰 계획을 결정하는 별도의 돌봄 단계입니다.</p><p class="source">고정 연령·주기 산출 불가<br>보고서 Ⅱ-1·Ⅱ-4 / Q008·Q069</p></article>
+   <article class="card half"><h3>진찰과 예방적 건강관리</h3><p>진찰과 병력을 바탕으로 혈구·혈액화학·소변검사, 총 T4·혈압 등을 검토합니다. 필요하면 SDMA·단백뇨 평가·배양검사·영상검사를 추가합니다.</p><p class="source">구성과 빈도는 개체별 결정 · 보고서 Ⅱ-1 / <a href="#ref-4">AAFP 노령묘 관리 지침</a></p></article>
+   <article class="card half"><h3>영양과 집안 환경</h3><ul class="bullet"><li>실제 섭취량과 체중·체형·근육의 변화를 기록합니다.</li><li>처방식, 단백질·인 조정, 보충제는 수의사와 검토합니다.</li><li>낮은 입구의 화장실·계단·경사로와 자원 접근성을 검토합니다.</li><li>감각·인지 변화가 있으면 주요 자원 위치와 일과를 안정적으로 유지합니다.</li></ul><p class="source">보고서 Ⅱ-3 / 발표자료 5번</p></article>
+   <article class="card half"><h3>완화·말기 돌봄</h3><p>통증·불안, 영양·수분, 휴식·교감과 보호자의 돌봄 여력을 함께 살핍니다. 편안한 시간과 힘든 시간의 추세를 의료진과 공유하고 치료 목표를 재논의합니다.</p><p class="source">보고서 Ⅱ-4 / 발표자료 6번 / <a href="#ref-8">AAFP/IAAHPC 2023</a></p></article>
+   <article class="card half"><h3>응급 신호와 즉시 상담</h3><p><strong>호흡 곤란·갑작스러운 쓰러짐·사지 사용 불능·소변을 보지 못함</strong>은 즉시 응급 동물병원에 연락하고 내원할 변화의 예시입니다.</p><p>먹지 않거나 섭취량이 뚜렷하게 줄면 즉시 수의사에게 상담합니다. 성묘의 식욕부진은 약 24시간만 지속돼도 심각한 영향을 줄 수 있으며, 24시간은 기다려도 되는 시간이 아닙니다.</p><p class="source">보고서 Ⅱ-4 / Q033~Q043 / <a href="#ref-9">Cornell 응급 진료</a>·<a href="#ref-10">하부요로질환</a>·<a href="#ref-11">식욕부진</a></p></article>
+   <article class="card full"><span class="tag">보고서의 기획 제안</span><h3 style="margin-top:12px">묘생록에 적용할 돌봄 기록 구성</h3><div class="grid" style="margin-top:16px"><div class="half"><h4>평소 기록</h4><p>날짜·체중·측정 방법·주식·섭취량, 음수·배설의 평소 패턴, 좋아하는 활동과 이동 방식.</p></div><div class="half"><h4>변화 기록</h4><p>변화 시작일·빈도·정도·동반 변화, 사진·영상의 촬영일과 상황.</p></div><div class="half"><h4>진료 후 기록</h4><p>진료기관·진단과 불확실성·검사 날짜·결과·단위, 약·식이 지시, 재진일과 재연락 징후.</p></div><div class="half"><h4>마지막 돌봄 별책</h4><p>편안함과 힘든 행동, 보호자의 돌봄 가능 범위, 합의한 목표·연락 방법. 마지막 돌봄 안내와 편지 봉투에 연결.</p></div></div><p class="source">보고서 Ⅲ-2 / 발표자료 7번 / Q026~Q032<br>네 가지 구성 항목이며 순차적인 4단계가 아닙니다. 사용성과 진료 현장 활용성은 향후 검증 과제입니다.</p></article>
+  </div>
+ </section>
+ <section id="conclusion" aria-labelledby="conclusion-title">
+  <div class="section-head"><div><h2 id="conclusion-title" tabindex="-1">결론 및 시사점</h2><p>자료에서 확인된 결과와 기획에 적용할 제안을 구분합니다.</p></div></div>
+  <div class="grid">
+   <article class="card half"><span class="tag">조사 결과 종합</span><h3 style="margin-top:12px">연령·상태에 맞춘 관찰과 관리</h3><p>연령 구분은 관리 계획의 출발점이며, 진찰·검사 계획은 개체별로 정합니다. 평소 패턴과 변화의 경과를 함께 전달하고 고양이의 편안함과 보호자의 돌봄 여력을 함께 고려합니다.</p><p class="source">보고서 Ⅰ·Ⅱ / 발표자료 8번</p></article>
+   <article class="card half insight"><span class="tag warm">분석에 따른 시사점</span><h3 style="margin-top:12px">요약문에도 대상 조건을 남깁니다.</h3><p>연령 경계는 ‘초과’ 여부를 명시하고, 약 4개월 간격에는 ‘건강한 15세 초과의 참고 기준’을 함께 적는 것이 필요합니다. 항목 반영률과 근거·효과 검증을 분리하여 제시합니다.</p><p class="source">Q006·Q007·Q011·Q016·Q028·Q053에 근거한 편집·정보 설계 시사점</p></article>
+   <article class="card half"><h3>조사 자료의 한계</h3><ul class="bullet"><li>국내 고양이 연령별 개체 수·비율과 질환별 유병률: 확인 불가.</li><li>기록장 건강 개선 효과·구매 의향·시장 수요: 확인 불가.</li><li>평균 돌봄 비용·시간, 문서 전체 의학적 정확도: 확인 불가.</li><li>38.3%·52.4%는 고양이별 모집단과 표본이 확인되지 않아 계산에서 제외합니다.</li></ul><p class="source">Q051~Q059 / 보고서 Ⅲ-1 / 빈 수치는 0이 아닙니다.</p></article>
+   <article class="card half"><h3>향후 개선 방향</h3><ul class="step-list"><li><strong>수의학 검토</strong><p>연령별 계획·관찰 표·긴급 신호·영양·말기 돌봄 문구를 검토합니다.</p></li><li><strong>근거 보완</strong><p>국내 고양이 연령 통계·최신 치료제 주장·세부 치료 기준을 원문 확인합니다.</p></li><li><strong>기록장 검증</strong><p>보호자와 진료 관계자를 대상으로 기록 부담과 상담 활용성을 확인합니다.</p></li></ul><p class="source">보고서 Ⅳ / Q077·Q078<br>담당자·검토기관·예산·일정: 확인 불가.</p></article>
+   <article class="card full"><h3>보고서의 근거·표현 검토 상태</h3><p class="muted">원본의 6개 검토 항목에는 정리 완료·일부 확인·추가 검증 필요가 함께 포함됩니다. 모두 미검증으로 집계하지 않습니다.</p><details><summary>통계의 적용 범위 · 추가 확인 필요</summary><p>10세 이상38.3%·8세 이상52.4%는 반려동물 가구 관련 수치로 서술됨. 모집단·표본·고양이별 분리 수치 추가 확인 필요</p><p class="source">근거: 보고서 Ⅲ-1; 정량 분석 최종본 6.2·9<br>해석 제한: 국내 중년·노령묘 비율·시장 규모 계산에 사용하지 않음; 세부 주장 미수록만으로 발표자료 오류로 판단하지 않음</p></details><details><summary>영양·근육 해석 · 수의학적 검토 필요</summary><p>원자료의 MCS 등급별 설명과 질환·예후 연결은 수의학적 검토 필요. 체중·BCS·MCS와 진찰·검사 결과를 함께 검토</p><p class="source">근거: 보고서 Ⅲ-1; 발표자료 5번; 정량 분석 최종본 6.2<br>해석 제한: 수의학적 타당성을 이번 CSV 수정으로 검증한 것이 아님</p></details><details><summary>FGF23 적용 조건 · 시점 설명 보완·세부 조건 추가 확인 필요</summary><p>관련 권고는 2023년 치료 지침에 이미 반영됨. 원자료의 2026년 신규 강조 서술은 시점 보완 필요. 병기·검사 조건과 세부 적용 기준 추가 확인 필요</p><p class="source">근거: 보고서 Ⅲ-1; 정량 분석 최종본 6.2<br>해석 제한: 보고서에 기재된 확인 상태를 옮긴 것임; 세부 투약·식이 기준을 새로 확정하지 않음</p></details><details><summary>갑상선 치료 용어 · 용어 구분하여 정리 완료</summary><p>원자료의 방사성 요오드 제한 처방식을 요오드 제한 식이로 정리. 방사성 요오드 치료와 요오드 제한 식이는 별도 치료 선택지</p><p class="source">근거: 보고서 Ⅲ-1; 정량 분석 최종본 6.2<br>해석 제한: 추가 검증 필요 항목과 구분; 발표자료의 치료 설명 생략 자체를 오류로 단정하지 않음</p></details><details><summary>최신 치료제 정보 · 추가 검증 필요·국내 허가와 이용 가능 여부 확인불가</summary><p>AIM/FeliAIM 승인 일정·임상 효과, 솔렌시아의 2026년 안전성 변경·약물 간 비교는 추가 검증 필요. 국내 허가·실제 이용 가능 여부 확인불가</p><p class="source">근거: 보고서 Ⅲ-1; 정량 분석 최종본 6.2<br>해석 제한: 승인·효과·안전성에 대한 확정 정보로 해석하지 않음</p></details><details><summary>상세 치료 권고 확인 범위 · 개정 안내 일부 확인·상세 PDF 및 세부 조건 확인 제한</summary><p>IRIS 공식 2026년 개정 안내에서 빈혈 관리 기준과 HIF-PH 억제제 치료 선택지 포함을 확인했다고 기재. 상세 PDF는 접근 오류로 미확인; 임계값·투약 조건 전문 검토 필요</p><p class="source">근거: 보고서 Ⅲ-1; 정량 분석 최종본 6.2<br>해석 제한: 보고서에 기재된 확인 범위를 기록; 이번 수정에서 외부 원문을 재검증한 것은 아님</p></details><p class="source">Q050·Q060~Q065 / 보고서 Ⅲ-1에 기재된 확인 범위이며, 이 대시보드에서 치료제·임상 주장을 새로 검증한 결과가 아닙니다.</p></article>
+  </div>
+ </section>
+ <section id="references" aria-labelledby="references-title">
+  <div class="section-head"><div><h2 id="references-title" tabindex="-1">참고 자료 및 출처</h2><p>입력된 세 파일과 보고서에 기재된 원자료·보완 확인 자료</p></div></div>
+  <article class="card"><h3>이번 대시보드의 입력 파일</h3><ul class="ref-list"><li><div><a href="https://chatgpt.com/library?file_id=libfile_f55109123d588191b89d28b8002fb8b6&amp;account_id=personal" target="_blank" rel="noopener noreferrer">중년·노령묘 돌봄 및 관리 조사 보고서(초안)_2026-11-24(6).md</a><p>세부 조사 내용·출처·적용 범위</p></div><div class="ref-meta">자료 기준일<br>2026. 11. 24.</div></li><li><div><a href="https://chatgpt.com/library?file_id=libfile_d579093f885c819188843b502612c67c&amp;account_id=personal" target="_blank" rel="noopener noreferrer">발표자료 사본(5).pptx</a><p>핵심 메시지·8장 정보 구조</p></div><div class="ref-meta">자료 기준일<br>2026. 11. 24.</div></li><li><div><a href="https://chatgpt.com/library?file_id=libfile_57166932953c8191a7e8867cd8db8588&amp;account_id=personal" target="_blank" rel="noopener noreferrer">중년·노령묘_정량_교차분석_차트_최종본.xlsx</a><p>정량 교차분석 78항목·차트 4개</p></div><div class="ref-meta">자료 기준일<br>2026. 11. 24.</div></li></ul><p class="source">원본 파일 링크는 연결된 계정의 접근 권한이 필요합니다. 대시보드의 본문과 모든 정량 데이터는 HTML 내부에 포함되어 있어 파일 링크를 열지 않아도 확인할 수 있습니다.</p></article>
+  <article class="card" style="margin-top:24px"><h3>보고서의 입력 자료 · 2개 목록 항목</h3><ul class="ref-list"><li><div><strong>중년묘·노령묘 돌봄 조사</strong><p>middle-and-senior-cats-research-2026-11-17.md<br>원본 공개 링크: 확인 불가</p></div><div class="ref-meta">조사일 2026. 11. 17.</div></li><li><div><a href="https://docs.google.com/document/d/1MAmxD1sig7Byxjk6ni3eEl8oCRHm-VjQFoG8nN9senE" target="_blank" rel="noopener noreferrer">제미나이 중년노령묘 자료 조사</a><p>Google Docs · 보고서에 기록된 입력 자료</p></div><div class="ref-meta">수정일 2026. 11. 17.<br>보고서 확인일 2026. 11. 24.</div></li></ul></article>
+  <article class="card" style="margin-top:24px"><h3>보완 확인 자료 · 11개 목록 항목</h3><p class="muted">아래는 보고서 붙임 2의 출처입니다. 보고서의 보완 확인일은 2026. 11. 24.이며, 발행일이 불명확한 자료는 지침의 연도 또는 명시된 갱신일을 사용했습니다.</p><ul class="ref-list"><li id="ref-1"><div><a href="https://www.aaha.org/resources/2021-aaha-aafp-feline-life-stage-guidelines/feline-life-stage-definitions/" target="_blank" rel="noopener noreferrer">AAHA/AAFP 생애주기 지침</a><p>연령 구분</p></div><div class="ref-meta">AAHA / AAFP<br>2021</div></li><li id="ref-2"><div><a href="https://www.aaha.org/aaha-and-aafp-release-updated-feline-life-stage-guidelines-to-the-veterinary-community/" target="_blank" rel="noopener noreferrer">AAHA/AAFP 정기 진찰 권고</a><p>정기 진찰</p></div><div class="ref-meta">AAHA / AAFP<br>2021</div></li><li id="ref-3"><div><a href="https://catvets.com/wp-content/uploads/2024/08/2021_AAFP_Feline_Senior_Care_Guidelines.pdf" target="_blank" rel="noopener noreferrer">AAFP 노령묘 지침 발표 자료</a><p>노령묘 진찰 계획</p></div><div class="ref-meta">AAFP<br>2021</div></li><li id="ref-4"><div><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10812122/" target="_blank" rel="noopener noreferrer">AAFP 노령묘 관리 지침</a><p>검사 계획과 노령묘 관리</p></div><div class="ref-meta">AAFP<br>2021</div></li><li id="ref-5"><div><a href="https://www.iris-kidney.com/iris-guidelines-1" target="_blank" rel="noopener noreferrer">IRIS CKD 지침 및 2026 개정 안내</a><p>만성 신장질환·개정 확인 범위</p></div><div class="ref-meta">IRIS<br>2026 개정 안내</div></li><li id="ref-6"><div><a href="https://www.iris-kidney.com/new-page-4" target="_blank" rel="noopener noreferrer">IRIS FGF23 해설</a><p>2023년 권고 반영 시점 해설</p></div><div class="ref-meta">IRIS<br>발행 연도 확인 불가</div></li><li id="ref-7"><div><a href="https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/hyperthyroidism-cats" target="_blank" rel="noopener noreferrer">Cornell 갑상선기능항진증 안내</a><p>치료 선택지·추적</p></div><div class="ref-meta">Cornell<br>발행 연도 확인 불가</div></li><li id="ref-8"><div><a href="https://catvets.com/resource/2023-feline-hospice-and-palliative-care-guidelines/" target="_blank" rel="noopener noreferrer">AAFP/IAAHPC 완화·호스피스 지침</a><p>완화·말기 돌봄</p></div><div class="ref-meta">AAFP / IAAHPC<br>2023</div></li><li id="ref-9"><div><a href="https://www.vet.cornell.edu/hospitals/services/urgent-care" target="_blank" rel="noopener noreferrer">Cornell 응급 진료 분류</a><p>응급 진료 신호</p></div><div class="ref-meta">Cornell<br>발행 연도 확인 불가</div></li><li id="ref-10"><div><a href="https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-lower-urinary-tract-disease" target="_blank" rel="noopener noreferrer">Cornell 하부요로질환 안내</a><p>소변을 보지 못하는 상태</p></div><div class="ref-meta">Cornell<br>발행 연도 확인 불가</div></li><li id="ref-11"><div><a href="https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/anorexia" target="_blank" rel="noopener noreferrer">Cornell 식욕부진 안내</a><p>식욕 감소·즉시 상담</p></div><div class="ref-meta">Cornell<br>발행 연도 확인 불가</div></li></ul><p class="source">입력 자료 2개 + 보완 자료 11개 = 13개 목록 항목(Q044~Q046). 독립 연구 13건을 의미하지 않습니다. 발표자료에 명시된 고유 지침명 3개(Q047)는 집계 단위가 달라 출처 보존율로 계산하지 않습니다.</p></article>
+  <article class="card" style="margin-top:24px"><h3>정량 데이터와 디자인 기준</h3><p>정량 값·상태·비교 내용은 Excel [정량 교차분석]의 Q001~Q078을 담았습니다. 네 가지 차트 주제는 Excel [차트] 시트와 연결 데이터를 활용했습니다. 서로 다른 단위의 수치를 합산하거나 전체 정확도 점수를 만들지 않습니다.</p><p>탐색 구조·필터·정렬·초점 표시·명도 대비는 <a href="https://www.krds.go.kr/" target="_blank" rel="noopener noreferrer">KRDS</a>를 참고했습니다. 외부 의존성은 Pretendard 1.3.9 웹폰트(jsDelivr)이며, 불러오기에 실패하면 Noto Sans KR·시스템 sans-serif로 표시합니다. 차트·검색·정렬에는 외부 라이브러리나 서버를 사용하지 않습니다.</p><p class="source">디자인 참고: <a href="https://www.krds.go.kr/html/site/component/component_03_04.html" target="_blank" rel="noopener noreferrer">사이드 메뉴</a> · <a href="https://www.krds.go.kr/html/site/global/global_10.html" target="_blank" rel="noopener noreferrer">필터링·정렬</a> · <a href="https://www.krds.go.kr/html/site/utility/utility_04.html" target="_blank" rel="noopener noreferrer">디지털 포용</a><br>KRDS 및 접근성 기준을 고려한 구현이며 접근성 인증을 의미하지 않습니다.</p></article>
+ </section>
+</main>
+<footer class="site-footer"><strong>중년·노령묘 돌봄 및 관리</strong><p>활용 자료: 조사 보고서 · 발표자료 · 정량 교차분석 Excel / 자료 기준일 2026. 11. 24.</p><p>보호자 돌봄과 프로젝트 기획을 위한 조사 초안 기반 자료입니다. 진료·검사·치료에 적용할 항목은 고양이의 상태와 담당 수의사의 판단을 반영합니다.</p><p><a href="#overview">종합 현황으로 이동</a> · <a href="#references">자료 및 출처</a></p></footer>
+<div id="chart-tip" class="tip" role="tooltip" hidden=""></div>
+
+<script type="application/json" id="dataset">[{"ID":"Q001","분류":"분석 대상","지표":"보고서 수","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":1,"단위":"건","산출_기준":"","상태":"집계","근거_위치":"정량 분석 최종본 서두","해석_제한":"","원자료_기준일":"2026-11-24"},{"ID":"Q002","분류":"분석 대상","지표":"발표자료 수","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":1,"단위":"건","산출_기준":"","상태":"집계","근거_위치":"정량 분석 최종본 서두","해석_제한":"","원자료_기준일":"2026-11-24"},{"ID":"Q003","분류":"분석 대상","지표":"발표자료 슬라이드 수","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":8,"단위":"장","산출_기준":"","상태":"집계","근거_위치":"발표자료 1~8번","해석_제한":"","원자료_기준일":"2026-11-24"},{"ID":"Q004","분류":"연령","지표":"중년 성묘 하한","대상_조건":"","보고서_내용":"7~10세","발표자료_내용":"7~10세","분자":null,"분모":null,"수치":7,"단위":"세","산출_기준":"","상태":"일치","근거_위치":"보고서 Ⅱ-1; 발표자료 3번","해석_제한":"7세 포함","원자료_기준일":"2026-11-24"},{"ID":"Q005","분류":"연령","지표":"중년 성묘 상한","대상_조건":"","보고서_내용":"7~10세","발표자료_내용":"7~10세","분자":null,"분모":null,"수치":10,"단위":"세","산출_기준":"","상태":"일치","근거_위치":"보고서 Ⅱ-1; 발표자료 3번","해석_제한":"10세 포함","원자료_기준일":"2026-11-24"},{"ID":"Q006","분류":"연령","지표":"노령묘 경계","대상_조건":"","보고서_내용":"10세 초과","발표자료_내용":"본문 10세 초과; 표시 10+","분자":null,"분모":null,"수치":10,"단위":"세","산출_기준":"","상태":"본문 일치·표시 모호","근거_위치":"보고서 Ⅱ-1; 발표자료 3번","해석_제한":"경계값 10은 제외; 10+를 10세 이상으로 해석하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q007","분류":"연령","지표":"추가 관리 참고 대상 경계","대상_조건":"","보고서_내용":"노령묘 중 15세 초과","발표자료_내용":"초고령묘; 본문 15세 초과; 표시 15+","분자":null,"분모":null,"수치":15,"단위":"세","산출_기준":"","상태":"명칭 추가·표시 모호","근거_위치":"보고서 Ⅱ-1; 발표자료 3번","해석_제한":"경계값 15는 제외; 10세 초과 집단의 하위 범위로 중복 합산 금지","원자료_기준일":"2026-11-24"},{"ID":"Q008","분류":"돌봄 단계","지표":"생애 말기의 연령 조건","대상_조건":"","보고서_내용":"모든 연령에서 가능한 별도 돌봄 단계","발표자료_내용":"6번에서 설명; 3번에서는 15세 초과 항목과 연결","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"설명 축약","근거_위치":"보고서 Ⅱ-1; 발표자료 3·6번","해석_제한":"고정 연령 수치 산출 불가","원자료_기준일":"2026-11-24"},{"ID":"Q009","분류":"진찰 주기","지표":"중년 성묘 최소 진찰 빈도","대상_조건":"7~10세","보고서_내용":"최소 연 1회","발표자료_내용":"최소 연 1회","분자":null,"분모":null,"수치":1,"단위":"회/년","산출_기준":"","상태":"일치","근거_위치":"보고서 Ⅱ-1; 발표자료 3번","해석_제한":"진찰 빈도이며 검사 횟수 아님","원자료_기준일":"2026-11-24"},{"ID":"Q010","분류":"진찰 주기","지표":"노령묘 진찰 간격","대상_조건":"10세 초과","보고서_내용":"최소 6개월마다","발표자료_내용":"최소 6개월마다","분자":null,"분모":null,"수치":6,"단위":"개월","산출_기준":"","상태":"일치","근거_위치":"보고서 Ⅱ-1; 발표자료 3번","해석_제한":"개체 상태에 따라 더 짧게 조정 가능","원자료_기준일":"2026-11-24"},{"ID":"Q011","분류":"진찰 주기","지표":"15세 초과 추가 관리 참고 간격","대상_조건":"보고서: 건강한 15세 초과","보고서_내용":"약 4개월 간격 참고","발표자료_내용":"건강 상태에 따라 약 4개월 간격 권장","분자":null,"분모":null,"수치":4,"단위":"개월","산출_기준":"","상태":"수치 일치·조건과 권고 강도 차이","근거_위치":"보고서 Ⅱ-1; 발표자료 3번","해석_제한":"추가 관리 참고 기준; 실제 진찰 계획은 개체별 결정","원자료_기준일":"2026-11-24"},{"ID":"Q012","분류":"연간 환산","지표":"노령묘 연간 진찰 환산","대상_조건":"최소 6개월마다","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":2,"단위":"회/년","산출_기준":"12 ÷ 6","상태":"최소 빈도 수준의 단순 환산","근거_위치":"정량 분석 최종본 2.3","해석_제한":"실제 내원·검사 횟수 또는 관리 효과 배수 아님","원자료_기준일":"2026-11-24"},{"ID":"Q013","분류":"연간 환산","지표":"15세 초과 연간 진찰 환산","대상_조건":"약 4개월 간격 참고","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":3,"단위":"회/년","산출_기준":"12 ÷ 4","상태":"약; 단순 환산","근거_위치":"정량 분석 최종본 2.3","해석_제한":"건강한 15세 초과 대상 참고; 실제 내원·검사 횟수 아님","원자료_기준일":"2026-11-24"},{"ID":"Q014","분류":"관찰 영역 요약","지표":"보고서 관찰 영역 수","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":7,"단위":"개","산출_기준":"","상태":"집계","근거_위치":"보고서 Ⅱ-2 표 2","해석_제한":"","원자료_기준일":"2026-11-24"},{"ID":"Q015","분류":"관찰 영역 요약","지표":"발표자료 대응 영역 수","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":6,"단위":"개","산출_기준":"","상태":"집계","근거_위치":"발표자료 4번","해석_제한":"보고서 7개 영역을 기준으로 대응 주제 존재 여부 집계","원자료_기준일":"2026-11-24"},{"ID":"Q016","분류":"관찰 영역 요약","지표":"관찰 영역 주제 대응률","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":6,"분모":7,"수치":85.7,"단위":"%","산출_기준":"6 ÷ 7 × 100; 소수 둘째 자리에서 반올림하여 소수 첫째 자리까지 표시","상태":"집계","근거_위치":"보고서 Ⅱ-2 표 2; 발표자료 4번","해석_제한":"세부 내용 보존율·의학적 정확도·돌봄 효과를 의미하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q017","분류":"관찰 영역 요약","지표":"별도 대응 항목 없는 영역 수","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":1,"단위":"개","산출_기준":"","상태":"집계","근거_위치":"보고서 Ⅱ-2 표 2; 발표자료 4번","해석_제한":"심혈관·호흡; 호흡 곤란은 6번 응급 신호에 포함","원자료_기준일":"2026-11-24"},{"ID":"Q018","분류":"관찰 영역 요약","지표":"별도 대응 항목 없는 영역 비율","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":1,"분모":7,"수치":14.3,"단위":"%","산출_기준":"1 ÷ 7 × 100; 소수 둘째 자리에서 반올림하여 소수 첫째 자리까지 표시","상태":"집계","근거_위치":"보고서 Ⅱ-2 표 2; 발표자료 4번","해석_제한":"발표자료 전체의 누락률을 의미하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q019","분류":"관찰 영역 상세","지표":"체중·근육","대상_조건":"","보고서_내용":"체중·근육","발표자료_내용":"체중·근육","분자":null,"분모":null,"수치":1,"단위":"존재 여부(1=있음; 0=없음)","산출_기준":"","상태":"주제 대응","근거_위치":"보고서 Ⅱ-2 표 2; 발표자료 4번","해석_제한":"구체적 진료 평가 항목 대부분 생략; 주제 존재 여부만 집계","원자료_기준일":"2026-11-24"},{"ID":"Q020","분류":"관찰 영역 상세","지표":"음수·배설 / 신장","대상_조건":"","보고서_내용":"음수·배설 / 신장","발표자료_내용":"신장·배설","분자":null,"분모":null,"수치":1,"단위":"존재 여부(1=있음; 0=없음)","산출_기준":"","상태":"주제 대응","근거_위치":"보고서 Ⅱ-2 표 2; 발표자료 4번","해석_제한":"증가 중심 표현; 구토·식욕 변화 생략","원자료_기준일":"2026-11-24"},{"ID":"Q021","분류":"관찰 영역 상세","지표":"점프·통증 / 관절","대상_조건":"","보고서_내용":"점프·통증 / 관절","발표자료_내용":"관절·통증","분자":null,"분모":null,"수치":1,"단위":"존재 여부(1=있음; 0=없음)","산출_기준":"","상태":"주제 대응","근거_위치":"보고서 Ⅱ-2 표 2; 발표자료 4번","해석_제한":"화장실 사용 변화 생략","원자료_기준일":"2026-11-24"},{"ID":"Q022","분류":"관찰 영역 상세","지표":"식욕·체중 / 갑상선","대상_조건":"","보고서_내용":"식욕·체중 / 갑상선","발표자료_내용":"갑상선","분자":null,"분모":null,"수치":1,"단위":"존재 여부(1=있음; 0=없음)","산출_기준":"","상태":"주제 대응","근거_위치":"보고서 Ⅱ-2 표 2; 발표자료 4번","해석_제한":"잘 먹는데 체중 감소를 식욕 증가와 체중 감소로 표현","원자료_기준일":"2026-11-24"},{"ID":"Q023","분류":"관찰 영역 상세","지표":"심혈관·호흡","대상_조건":"","보고서_내용":"심혈관·호흡","발표자료_내용":"별도 일상 관찰 항목 없음","분자":null,"분모":null,"수치":0,"단위":"존재 여부(1=있음; 0=없음)","산출_기준":"","상태":"별도 항목 없음","근거_위치":"보고서 Ⅱ-2 표 2; 발표자료 4번","해석_제한":"호흡 곤란은 6번 응급 신호에 포함","원자료_기준일":"2026-11-24"},{"ID":"Q024","분류":"관찰 영역 상세","지표":"행동·감각·인지","대상_조건":"","보고서_내용":"행동·감각·인지","발표자료_내용":"행동·인지","분자":null,"분모":null,"수치":1,"단위":"존재 여부(1=있음; 0=없음)","산출_기준":"","상태":"주제 대응","근거_위치":"보고서 Ⅱ-2 표 2; 발표자료 4번","해석_제한":"감각·상호작용 변화 축약","원자료_기준일":"2026-11-24"},{"ID":"Q025","분류":"관찰 영역 상세","지표":"먹는 방식·구강","대상_조건":"","보고서_내용":"먹는 방식·구강","발표자료_내용":"구강 건강","분자":null,"분모":null,"수치":1,"단위":"존재 여부(1=있음; 0=없음)","산출_기준":"","상태":"주제 대응","근거_위치":"보고서 Ⅱ-2 표 2; 발표자료 4번","해석_제한":"구체적 진료 평가 항목 대부분 생략; 주제 존재 여부만 집계","원자료_기준일":"2026-11-24"},{"ID":"Q026","분류":"기록 구성 요약","지표":"보고서 기준 기록 구성 수","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":4,"단위":"개","산출_기준":"","상태":"집계","근거_위치":"보고서 Ⅲ-2","해석_제한":"","원자료_기준일":"2026-11-24"},{"ID":"Q027","분류":"기록 구성 요약","지표":"발표자료 반영 기록 구성 수","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":4,"단위":"개","산출_기준":"","상태":"집계","근거_위치":"발표자료 7번","해석_제한":"","원자료_기준일":"2026-11-24"},{"ID":"Q028","분류":"기록 구성 요약","지표":"기록 구성 항목 반영률","대상_조건":"","보고서_내용":"돌봄 기록장 적용안은 기획 제안이며, 보호자 사용성과 진료 현장 활용성 검증은 향후 과제","발표자료_내용":"2번: 변화의 시작과 경과를 과학적으로 파악; 8번: 수의사와의 전문 상담 시 핵심 데이터","분자":4,"분모":4,"수치":100,"단위":"%","산출_기준":"4 ÷ 4 × 100","상태":"집계","근거_위치":"보고서 Ⅲ-2·Ⅳ; 발표자료 2·7·8번; 정량 분석 최종본 4·7·9","해석_제한":"구성 항목 존재 여부; 순차적인 4단계 또는 효과 검증을 의미하지 않음; 발표자료의 해당 표현을 검증된 건강 개선·진료 효과로 해석할 수 없음","원자료_기준일":"2026-11-24"},{"ID":"Q029","분류":"기록 구성 상세","지표":"평소 기록","대상_조건":"","보고서_내용":"포함","발표자료_내용":"포함","분자":null,"분모":null,"수치":1,"단위":"존재 여부(1=있음; 0=없음)","산출_기준":"","상태":"구성 반영","근거_위치":"보고서 Ⅲ-2; 발표자료 7번","해석_제한":"측정 방법·주식·좋아하는 활동 축약; 사용성과 진료 활용성은 향후 검증 과제","원자료_기준일":"2026-11-24"},{"ID":"Q030","분류":"기록 구성 상세","지표":"변화 기록","대상_조건":"","보고서_내용":"포함","발표자료_내용":"포함","분자":null,"분모":null,"수치":1,"단위":"존재 여부(1=있음; 0=없음)","산출_기준":"","상태":"구성 반영","근거_위치":"보고서 Ⅲ-2; 발표자료 7번","해석_제한":"사진·영상 촬영일과 상황 축약; 사용성과 진료 활용성은 향후 검증 과제","원자료_기준일":"2026-11-24"},{"ID":"Q031","분류":"기록 구성 상세","지표":"진료 후 기록","대상_조건":"","보고서_내용":"포함","발표자료_내용":"포함","분자":null,"분모":null,"수치":1,"단위":"존재 여부(1=있음; 0=없음)","산출_기준":"","상태":"구성 반영","근거_위치":"보고서 Ⅲ-2; 발표자료 7번","해석_제한":"진료기관·진단 불확실성·검사 날짜와 단위·재연락 징후 축약; 사용성과 진료 활용성은 향후 검증 과제","원자료_기준일":"2026-11-24"},{"ID":"Q032","분류":"기록 구성 상세","지표":"마지막 돌봄 별책","대상_조건":"","보고서_내용":"포함","발표자료_내용":"포함","분자":null,"분모":null,"수치":1,"단위":"존재 여부(1=있음; 0=없음)","산출_기준":"","상태":"구성 반영","근거_위치":"보고서 Ⅲ-2; 발표자료 7번","해석_제한":"힘든 행동·연락 방법·편지 봉투 구성 축약; 사용성과 진료 활용성은 향후 검증 과제","원자료_기준일":"2026-11-24"},{"ID":"Q033","분류":"응급 신호 요약","지표":"보고서 주요 응급 신호 예시 수","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":4,"단위":"개","산출_기준":"","상태":"집계","근거_위치":"보고서 Ⅱ-4","해석_제한":"모든 응급 상황의 총개수가 아님","원자료_기준일":"2026-11-24"},{"ID":"Q034","분류":"응급 신호 요약","지표":"보고서 예시 중 발표자료 반영 수","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":4,"단위":"개","산출_기준":"","상태":"집계","근거_위치":"보고서 Ⅱ-4; 발표자료 6번","해석_제한":"","원자료_기준일":"2026-11-24"},{"ID":"Q035","분류":"응급 신호 요약","지표":"보고서 응급 예시 항목 반영률","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":4,"분모":4,"수치":100,"단위":"%","산출_기준":"4 ÷ 4 × 100","상태":"집계","근거_위치":"보고서 Ⅱ-4; 발표자료 6번","해석_제한":"지정된 4개 예시의 존재 여부만 집계","원자료_기준일":"2026-11-24"},{"ID":"Q036","분류":"응급 신호 요약","지표":"발표자료 응급 신호 목록 수","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":5,"단위":"개","산출_기준":"","상태":"집계","근거_위치":"발표자료 6번","해석_제한":"","원자료_기준일":"2026-11-24"},{"ID":"Q037","분류":"응급 신호 요약","지표":"응급·상담 목록 분류 차이 수","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":1,"단위":"개","산출_기준":"","상태":"집계","근거_위치":"보고서 Ⅱ-4; 발표자료 5·6번","해석_제한":"식욕 저하; 보고서는 즉시 수의사 상담으로 별도 설명","원자료_기준일":"2026-11-24"},{"ID":"Q038","분류":"응급 신호 상세","지표":"호흡 곤란","대상_조건":"","보고서_내용":"응급 진료가 필요한 변화","발표자료_내용":"응급 신호","분자":null,"분모":null,"수치":1,"단위":"존재 여부(1=있음; 0=없음)","산출_기준":"","상태":"예시 반영","근거_위치":"보고서 Ⅱ-4; 발표자료 6번","해석_제한":"개구 호흡은 발표자료에서 추가 구체화","원자료_기준일":"2026-11-24"},{"ID":"Q039","분류":"응급 신호 상세","지표":"갑작스러운 쓰러짐","대상_조건":"","보고서_내용":"응급 진료가 필요한 변화","발표자료_내용":"응급 신호","분자":null,"분모":null,"수치":1,"단위":"존재 여부(1=있음; 0=없음)","산출_기준":"","상태":"예시 반영","근거_위치":"보고서 Ⅱ-4; 발표자료 6번","해석_제한":"의식 저하는 발표자료에서 추가 구체화","원자료_기준일":"2026-11-24"},{"ID":"Q040","분류":"응급 신호 상세","지표":"사지 사용 불능","대상_조건":"","보고서_내용":"응급 진료가 필요한 변화","발표자료_내용":"응급 신호","분자":null,"분모":null,"수치":1,"단위":"존재 여부(1=있음; 0=없음)","산출_기준":"","상태":"예시 반영","근거_위치":"보고서 Ⅱ-4; 발표자료 6번","해석_제한":"마비 증상은 발표자료에서 추가 구체화","원자료_기준일":"2026-11-24"},{"ID":"Q041","분류":"응급 신호 상세","지표":"소변을 보지 못함","대상_조건":"","보고서_내용":"응급 진료가 필요한 변화","발표자료_내용":"응급 신호","분자":null,"분모":null,"수치":1,"단위":"존재 여부(1=있음; 0=없음)","산출_기준":"","상태":"예시 반영","근거_위치":"보고서 Ⅱ-4; 발표자료 6번","해석_제한":"","원자료_기준일":"2026-11-24"},{"ID":"Q042","분류":"응급 신호 상세","지표":"식욕의 현격한 감소 또는 절식","대상_조건":"","보고서_내용":"즉시 수의사 상담","발표자료_내용":"6번 응급 신호; 5번 즉시 의료 상담 안내","분자":null,"분모":null,"수치":1,"단위":"분류 차이 여부(1=있음; 0=없음)","산출_기준":"","상태":"분류 차이","근거_위치":"보고서 Ⅱ-4; 발표자료 5·6번","해석_제한":"발표자료에도 즉시 상담 안내가 있음","원자료_기준일":"2026-11-24"},{"ID":"Q043","분류":"식욕부진 시간","지표":"성묘 식욕부진 영향 관련 시간","대상_조건":"","보고서_내용":"약 24시간만 지속돼도 심각한 영향을 줄 수 있음","발표자료_내용":"시간 정보 없음","분자":null,"분모":null,"수치":24,"단위":"시간","산출_기준":"","상태":"보고서에만 명시","근거_위치":"보고서 Ⅱ-4; 발표자료 5·6번","해석_제한":"기다려도 되는 시간이 아님; 먹지 않거나 섭취량이 뚜렷하게 줄면 즉시 상담이라는 원문 설명 유지","원자료_기준일":"2026-11-24"},{"ID":"Q044","분류":"출처 집계","지표":"보고서 입력 자료 목록 수","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":2,"단위":"목록 항목","산출_기준":"","상태":"집계","근거_위치":"보고서 붙임 1","해석_제한":"","원자료_기준일":"2026-11-24"},{"ID":"Q045","분류":"출처 집계","지표":"보고서 보완 확인 자료 목록 수","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":11,"단위":"목록 항목","산출_기준":"","상태":"집계","근거_위치":"보고서 붙임 2","해석_제한":"","원자료_기준일":"2026-11-24"},{"ID":"Q046","분류":"출처 집계","지표":"보고서 두 자료 목록 합계","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":13,"단위":"목록 항목","산출_기준":"2 + 11","상태":"집계","근거_위치":"보고서 붙임 1·2","해석_제한":"독립 연구 13건으로 해석하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q047","분류":"출처 집계","지표":"발표자료 명시 고유 지침명 수","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":3,"단위":"지침 명칭","산출_기준":"","상태":"집계","근거_위치":"발표자료 3·6번","해석_제한":"보고서 목록 수와 집계 단위가 달라 출처 보존율 계산 금지; 실제 명칭과 표기 슬라이드는 지침명 상세 행 참조","원자료_기준일":"2026-11-24"},{"ID":"Q048","분류":"출처 집계","지표":"출처명 표기 슬라이드 수","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":2,"단위":"장","산출_기준":"","상태":"집계","근거_위치":"발표자료 3·6번","해석_제한":"","원자료_기준일":"2026-11-24"},{"ID":"Q049","분류":"출처 집계","지표":"출처명 표기 페이지 비율","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":2,"분모":8,"수치":25,"단위":"%","산출_기준":"2 ÷ 8 × 100","상태":"집계","근거_위치":"발표자료 1~8번","해석_제한":"근거가 확보된 내용의 비율 아님; 6번의 응급 신호 관련 Cornell 자료는 표기되지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q050","분류":"검토 항목","지표":"보고서 근거·표현 검토 항목 수","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":6,"단위":"개","산출_기준":"","상태":"집계","근거_위치":"보고서 Ⅲ-1","해석_제한":"수정 완료·일부 확인·추가 검증 필요가 혼재; 모두 미검증 항목으로 계산하지 않음; 항목별 내용과 상태는 검토 항목 상세 행 참조","원자료_기준일":"2026-11-24"},{"ID":"Q051","분류":"산출 불가","지표":"국내 중년·노령묘 개체 수·비율","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"산출 불가","근거_위치":"정량 분석 최종본 9","해석_제한":"고양이별 모집단·표본 자료 부족; 수치 공란은 0이 아님","원자료_기준일":"2026-11-24"},{"ID":"Q052","분류":"산출 불가","지표":"질환별 유병률","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"산출 불가","근거_위치":"정량 분석 최종본 9","해석_제한":"조사 대상 수·질환별 발생 건수 없음; 수치 공란은 0이 아님","원자료_기준일":"2026-11-24"},{"ID":"Q053","분류":"산출 불가","지표":"기록장 건강 개선 효과","대상_조건":"","보고서_내용":"돌봄 기록장 적용안은 기획 제안이며, 보호자 사용성과 진료 현장 활용성 검증은 향후 과제","발표자료_내용":"2번: 변화의 시작과 경과를 과학적으로 파악; 8번: 수의사와의 전문 상담 시 핵심 데이터","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"산출 불가","근거_위치":"보고서 Ⅲ-2·Ⅳ; 발표자료 2·7·8번; 정량 분석 최종본 4·7·9","해석_제한":"사용 전후 비교 자료 없음; 수치 공란은 0이 아님; 발표자료의 해당 표현을 검증된 건강 개선·진료 효과로 해석할 수 없음","원자료_기준일":"2026-11-24"},{"ID":"Q054","분류":"산출 불가","지표":"기록장 구매 의향·시장 수요","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"산출 불가","근거_위치":"정량 분석 최종본 9","해석_제한":"소비자 설문·구매 자료 없음; 수치 공란은 0이 아님","원자료_기준일":"2026-11-24"},{"ID":"Q055","분류":"산출 불가","지표":"평균 돌봄 비용·시간","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"산출 불가","근거_위치":"정량 분석 최종본 9","해석_제한":"실제 측정 자료 없음; 수치 공란은 0이 아님","원자료_기준일":"2026-11-24"},{"ID":"Q056","분류":"산출 불가","지표":"문서 전체 의학적 정확도","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"산출 불가","근거_위치":"정량 분석 최종본 9","해석_제한":"전체 주장 외부 원문 검증·전문 검토 미실시; 수치 공란은 0이 아님","원자료_기준일":"2026-11-24"},{"ID":"Q057","분류":"계산 제외 참고값","지표":"원자료의 10세 이상 관련 수치","대상_조건":"","보고서_내용":"반려동물 가구 관련 수치로 서술됨. 모집단·표본·고양이별 분리 수치 추가 확인 필요","발표자료_내용":"","분자":null,"분모":null,"수치":38.3,"단위":"%","산출_기준":"","상태":"계산 제외","근거_위치":"보고서 Ⅲ-1; 정량 분석 최종본 9","해석_제한":"중년·노령묘 비율이나 시장 규모 계산에 사용하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q058","분류":"계산 제외 참고값","지표":"원자료의 8세 이상 관련 수치","대상_조건":"","보고서_내용":"반려동물 가구 관련 수치로 서술됨. 모집단·표본·고양이별 분리 수치 추가 확인 필요","발표자료_내용":"","분자":null,"분모":null,"수치":52.4,"단위":"%","산출_기준":"","상태":"계산 제외","근거_위치":"보고서 Ⅲ-1; 정량 분석 최종본 9","해석_제한":"중년·노령묘 비율이나 시장 규모 계산에 사용하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q059","분류":"지표 사용 제한","지표":"전체 정확도·완전성 종합 점수","대상_조건":"","보고서_내용":"","발표자료_내용":"","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"산출하지 않음","근거_위치":"정량 분석 최종본 1·8·9","해석_제한":"서로 다른 집계 단위의 지표 합산·평균 금지; 외부 원문 의학적 재검증은 분석 범위 밖; 추가된 정성 비교 행을 독립적인 오류 건수로 합산하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q060","분류":"검토 항목 상세","지표":"통계의 적용 범위","대상_조건":"","보고서_내용":"10세 이상38.3%·8세 이상52.4%는 반려동물 가구 관련 수치로 서술됨. 모집단·표본·고양이별 분리 수치 추가 확인 필요","발표자료_내용":"해당 통계 수치 미수록","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"추가 확인 필요","근거_위치":"보고서 Ⅲ-1; 정량 분석 최종본 6.2·9","해석_제한":"국내 중년·노령묘 비율·시장 규모 계산에 사용하지 않음; 세부 주장 미수록만으로 발표자료 오류로 판단하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q061","분류":"검토 항목 상세","지표":"영양·근육 해석","대상_조건":"","보고서_내용":"원자료의 MCS 등급별 설명과 질환·예후 연결은 수의학적 검토 필요. 체중·BCS·MCS와 진찰·검사 결과를 함께 검토","발표자료_내용":"체중·체형·근육 상태 변화 기록은 포함; MCS 등급별 해석은 미수록","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"수의학적 검토 필요","근거_위치":"보고서 Ⅲ-1; 발표자료 5번; 정량 분석 최종본 6.2","해석_제한":"수의학적 타당성을 이번 CSV 수정으로 검증한 것이 아님","원자료_기준일":"2026-11-24"},{"ID":"Q062","분류":"검토 항목 상세","지표":"FGF23 적용 조건","대상_조건":"","보고서_내용":"관련 권고는 2023년 치료 지침에 이미 반영됨. 원자료의 2026년 신규 강조 서술은 시점 보완 필요. 병기·검사 조건과 세부 적용 기준 추가 확인 필요","발표자료_내용":"관련 세부 주장 미수록","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"시점 설명 보완·세부 조건 추가 확인 필요","근거_위치":"보고서 Ⅲ-1; 정량 분석 최종본 6.2","해석_제한":"보고서에 기재된 확인 상태를 옮긴 것임; 세부 투약·식이 기준을 새로 확정하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q063","분류":"검토 항목 상세","지표":"갑상선 치료 용어","대상_조건":"","보고서_내용":"원자료의 방사성 요오드 제한 처방식을 요오드 제한 식이로 정리. 방사성 요오드 치료와 요오드 제한 식이는 별도 치료 선택지","발표자료_내용":"치료 선택지 상세 미수록","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"용어 구분하여 정리 완료","근거_위치":"보고서 Ⅲ-1; 정량 분석 최종본 6.2","해석_제한":"추가 검증 필요 항목과 구분; 발표자료의 치료 설명 생략 자체를 오류로 단정하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q064","분류":"검토 항목 상세","지표":"최신 치료제 정보","대상_조건":"","보고서_내용":"AIM/FeliAIM 승인 일정·임상 효과, 솔렌시아의 2026년 안전성 변경·약물 간 비교는 추가 검증 필요. 국내 허가·실제 이용 가능 여부 확인불가","발표자료_내용":"관련 세부 주장 미수록","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"추가 검증 필요·국내 허가와 이용 가능 여부 확인불가","근거_위치":"보고서 Ⅲ-1; 정량 분석 최종본 6.2","해석_제한":"승인·효과·안전성에 대한 확정 정보로 해석하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q065","분류":"검토 항목 상세","지표":"상세 치료 권고 확인 범위","대상_조건":"","보고서_내용":"IRIS 공식 2026년 개정 안내에서 빈혈 관리 기준과 HIF-PH 억제제 치료 선택지 포함을 확인했다고 기재. 상세 PDF는 접근 오류로 미확인; 임계값·투약 조건 전문 검토 필요","발표자료_내용":"관련 세부 주장 미수록","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"개정 안내 일부 확인·상세 PDF 및 세부 조건 확인 제한","근거_위치":"보고서 Ⅲ-1; 정량 분석 최종본 6.2","해석_제한":"보고서에 기재된 확인 범위를 기록; 이번 수정에서 외부 원문을 재검증한 것은 아님","원자료_기준일":"2026-11-24"},{"ID":"Q066","분류":"지침명 상세","지표":"AAHA/AAFP 생애주기 지침(2021)","대상_조건":"","보고서_내용":"보고서 붙임 2 보완 확인 자료에 포함","발표자료_내용":"3번 슬라이드에 해당 지침명 표기","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"명칭 표기 확인","근거_위치":"보고서 붙임 2; 발표자료 3번; 정량 분석 최종본 6.1","해석_제한":"Q047의 고유 지침명 3개를 구성하는 상세 행; 집계 수치에 중복 합산하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q067","분류":"지침명 상세","지표":"AAFP 노령묘 관리 지침(2021)","대상_조건":"","보고서_내용":"보고서 붙임 2 보완 확인 자료에 포함","발표자료_내용":"3번 슬라이드에 해당 지침명 표기","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"명칭 표기 확인","근거_위치":"보고서 붙임 2; 발표자료 3번; 정량 분석 최종본 6.1","해석_제한":"Q047의 고유 지침명 3개를 구성하는 상세 행; 집계 수치에 중복 합산하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q068","분류":"지침명 상세","지표":"AAFP/IAAHPC 완화·호스피스 지침(2023)","대상_조건":"","보고서_내용":"보고서 붙임 2 보완 확인 자료에 포함","발표자료_내용":"6번 슬라이드에 해당 지침명 표기","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"명칭 표기 확인","근거_위치":"보고서 붙임 2; 발표자료 6번; 정량 분석 최종본 6.1","해석_제한":"Q047의 고유 지침명 3개를 구성하는 상세 행; 집계 수치에 중복 합산하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q069","분류":"진찰 주기 비교","지표":"생애 말기 진찰 주기","대상_조건":"생애 말기; 모든 연령에서 가능","보고서_내용":"질환 상태·편안함·돌봄 목표에 맞춰 결정","발표자료_내용":"개별 진찰 간격 제시 없음","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"고정 수치로 비교 불가","근거_위치":"보고서 Ⅱ-1; 발표자료 3·6번; 정량 분석 최종본 2.2","해석_제한":"수치 공란은 진찰 불필요 또는 0회를 의미하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q070","분류":"생략·표현 변경 비교","지표":"검사 계획","대상_조건":"","보고서_내용":"진찰·병력을 바탕으로 혈구·혈액화학·소변검사, 총 T4·혈압 등을 검토하며 필요한 추가 검사와 빈도는 개체별 결정","발표자료_내용":"3번: 만성 질환 조기 발견을 위한 심화 검사 병행","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"검사 항목·개체별 선택 조건 축약","근거_위치":"보고서 Ⅱ-1; 발표자료 3번; 정량 분석 최종본 7","해석_제한":"문서 간 표현·상세 내용의 차이; 생략 자체를 의학적 오류로 단정하거나 독립 오류 건수로 합산하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q071","분류":"생략·표현 변경 비교","지표":"만성 신장질환","대상_조건":"","보고서_내용":"안정된 상태의 반복 측정값으로 병기 검토; 단백뇨·혈압 세분화, 크레아티닌·SDMA 해석과 치료 반응에 따른 조정","발표자료_내용":"4번: 신장·배설 관찰 주제는 포함; 병기·반복 측정·치료 반응 추적의 상세 설명 없음","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"상세 관리 설명 생략","근거_위치":"보고서 Ⅱ-2; 발표자료 4번; 정량 분석 최종본 7","해석_제한":"문서 간 표현·상세 내용의 차이; 생략 자체를 의학적 오류로 단정하거나 독립 오류 건수로 합산하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q072","분류":"생략·표현 변경 비교","지표":"갑상선기능항진증","대상_조건":"","보고서_내용":"약물·방사성 요오드·수술·식이 치료를 개체 상태에 맞게 검토; 치료 중 갑상선·신장 기능 및 부작용 추적","발표자료_내용":"4번: 갑상선 관련 생활 변화 관찰은 포함; 치료 선택지와 치료 중 추적 설명 없음","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"치료·추적 설명 생략","근거_위치":"보고서 Ⅱ-2; 발표자료 4번; 정량 분석 최종본 7","해석_제한":"문서 간 표현·상세 내용의 차이; 생략 자체를 의학적 오류로 단정하거나 독립 오류 건수로 합산하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q073","분류":"생략·표현 변경 비교","지표":"영양 관리","대상_조건":"","보고서_내용":"신장 처방식과 단백질·인 조정, 보충제의 필요성·적용 범위를 담당 수의사와 검토","발표자료_내용":"5번: 동반질환에 따른 식이 검토 및 처방식·보충제 상담 안내; 단백질·인 조정 상세는 없음","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"구체적 검토 내용 축약","근거_위치":"보고서 Ⅱ-3; 발표자료 5번; 정량 분석 최종본 7","해석_제한":"문서 간 표현·상세 내용의 차이; 생략 자체를 의학적 오류로 단정하거나 독립 오류 건수로 합산하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q074","분류":"생략·표현 변경 비교","지표":"환경 관리의 안정성","대상_조건":"","보고서_내용":"감각·인지 변화가 있으면 주요 자원 위치와 일과를 안정적으로 유지","발표자료_내용":"5번: 자원 접근성과 환경 변경 후 반응 기록은 포함; 위치·일과의 안정적 유지 설명 없음","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"일부 환경 관리 설명 생략","근거_위치":"보고서 Ⅱ-3; 발표자료 5번; 정량 분석 최종본 7","해석_제한":"문서 간 표현·상세 내용의 차이; 생략 자체를 의학적 오류로 단정하거나 독립 오류 건수로 합산하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q075","분류":"생략·표현 변경 비교","지표":"환경 조정 표현","대상_조건":"","보고서_내용":"낮은 입구의 화장실과 계단·경사로를 검토","발표자료_내용":"5번: 입구가 낮은 화장실 교체; 계단·경사로 설치","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"검토에서 실행 표현으로 강화","근거_위치":"보고서 Ⅱ-3; 발표자료 5번; 정량 분석 최종본 7","해석_제한":"문서 간 표현·상세 내용의 차이; 생략 자체를 의학적 오류로 단정하거나 독립 오류 건수로 합산하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q076","분류":"생략·표현 변경 비교","지표":"완화 돌봄 목표 재논의","대상_조건":"","보고서_내용":"편안한 시간과 힘든 시간의 추세를 공유하고 치료 목표를 재논의","발표자료_내용":"6번: 의료진과 돌봄 목표·연락망 사전 공유 중심","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"추세에 따른 목표 재논의 설명 축약","근거_위치":"보고서 Ⅱ-4; 발표자료 6번; 정량 분석 최종본 7","해석_제한":"문서 간 표현·상세 내용의 차이; 생략 자체를 의학적 오류로 단정하거나 독립 오류 건수로 합산하지 않음","원자료_기준일":"2026-11-24"},{"ID":"Q077","분류":"향후 과제 비교","지표":"돌봄 기록장 검증 대상·평가 항목","대상_조건":"","보고서_내용":"중년·노령묘 보호자와 진료 관계자를 대상으로 기록 부담과 상담 활용성을 확인","발표자료_내용":"8번: 보호자 대상 사용성 검증; 진료 관계자 참여·기록 부담·상담 활용성 평가는 명시되지 않음","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"검증 계획의 대상·평가 항목 축약","근거_위치":"보고서 Ⅳ; 발표자료 8번; 정량 분석 최종본 7","해석_제한":"계획 설명 차이이며 실제 검증 실패를 의미하지 않음; 수치 공란은 대상자 수가 제시되지 않았기 때문","원자료_기준일":"2026-11-24"},{"ID":"Q078","분류":"향후 과제 비교","지표":"향후 근거 보완","대상_조건":"","보고서_내용":"국내 고양이 연령별 통계·최신 치료제 주장·세부 치료 기준을 원문으로 확인하고 근거 목록 갱신","발표자료_내용":"8번: 수의학 전문가 심층 검토는 포함; 해당 원문 확인·근거 보완은 독립 과제로 제시되지 않음","분자":null,"분모":null,"수치":null,"단위":"","산출_기준":"","상태":"독립 과제 미제시","근거_위치":"보고서 Ⅳ; 발표자료 8번; 정량 분석 최종본 7","해석_제한":"계획 설명의 생략·축약; 실제 검토 미실시 또는 의학적 오류로 단정하지 않음","원자료_기준일":"2026-11-24"}]</script>
+<script>
+
+"use strict";
+const pristineHTML="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+const DATA=JSON.parse(document.getElementById("dataset").textContent);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const detailKeys=Object.keys(DATA[0]).filter(k=>!["ID","분류","지표","수치","단위","상태"].includes(k));
+function rowHTML(r){
+ const v=r.수치===null?(r.상태==="산출 불가"?"확인 불가":"수치 미기재"):esc(r.수치);
+ return '<tr data-id="'+r.ID+'"><td class="mono">'+r.ID+'</td><td>'+esc(r.분류)+'</td><th scope="row">'+esc(r.지표)+'</th><td class="value">'+v+(r.단위?'<small>'+esc(r.단위)+'</small>':'')+'</td><td>'+esc(r.상태)+'</td><td><details><summary>근거·상세 보기</summary><dl class="record-detail">'+detailKeys.map(k=>'<dt>'+esc(k.replaceAll("_"," "))+'</dt><dd>'+esc(r[k]===null?"원본 공란":r[k]||"원본 공란")+'</dd>').join("")+'</dl></details><small class="source">'+esc(r.근거_위치)+'</small></td></tr>';
+}
+
+function selectRows(rows,query,category,status){
+ const words=query.trim().toLocaleLowerCase("ko").split(/\s+/u).filter(Boolean);
+ return rows.filter(r=>(!category||r.분류===category)&&(!status||r.상태===status)&&words.every(w=>Object.values(r).map(v=>v===null?"":String(v)).join(" ").toLocaleLowerCase("ko").includes(w)));
+}
+function sortRows(rows,key,direction){
+ const dir=direction==="asc"?1:-1;
+ return [...rows].sort((a,b)=>{
+  if(key==="수치"){
+   if(a.수치===null||b.수치===null){
+    if(a.수치===null&&b.수치===null)return a.ID.localeCompare(b.ID);
+    return a.수치===null?1:-1;
+   }
+   const unit=a.단위.localeCompare(b.단위,"ko");
+   if(unit)return unit;
+   return (a.수치-b.수치)*dir||a.ID.localeCompare(b.ID);
+  }
+  return String(a[key]).localeCompare(String(b[key]),"ko",{numeric:true})*dir||a.ID.localeCompare(b.ID);
+ });
+}
+
+function init(){
+ const form=document.getElementById("data-filters");
+ const search=document.getElementById("search"),category=document.getElementById("category"),status=document.getElementById("status");
+ const tbody=document.getElementById("data-body");
+ let sortKey="ID",sortDirection="asc";
+ function render(){
+  const selected=sortRows(selectRows(DATA,search.value,category.value,status.value),sortKey,sortDirection);
+  tbody.innerHTML=selected.length?selected.map(rowHTML).join(""):'<tr><td colspan="6">조건에 맞는 데이터가 없습니다. 검색어나 필터를 변경해 주세요.</td></tr>';
+  document.getElementById("result-count").textContent="전체 "+DATA.length+"개 중 "+selected.length+"개 표시";
+  document.querySelectorAll("[data-sort]").forEach(button=>{
+   const active=button.dataset.sort===sortKey;
+   button.closest("th").setAttribute("aria-sort",active?(sortDirection==="asc"?"ascending":"descending"):"none");
+   button.querySelector("span").textContent=active?(sortDirection==="asc"?"↑":"↓"):"↕";
+  });
+  document.getElementById("sort-note").textContent=sortKey==="수치"?"같은 단위끼리 묶어 수치 "+(sortDirection==="asc"?"오름차순":"내림차순")+" · 빈 수치 마지막":sortKey+" "+(sortDirection==="asc"?"오름차순":"내림차순")+" · 제목 버튼으로 정렬";
+ }
+ form.addEventListener("submit",event=>{event.preventDefault();render();});
+ search.addEventListener("input",render);
+ category.addEventListener("change",render);
+ status.addEventListener("change",render);
+ form.addEventListener("reset",()=>{sortKey="ID";sortDirection="asc";setTimeout(render,0);});
+ document.querySelectorAll("[data-sort]").forEach(button=>button.addEventListener("click",()=>{
+  const key=button.dataset.sort;
+  sortDirection=sortKey===key&&sortDirection==="asc"?"desc":"asc";
+  sortKey=key;render();
+ }));
+ const dialog=document.getElementById("mobile-menu"),openButton=document.getElementById("menu-open");
+ openButton.addEventListener("click",()=>{dialog.showModal();openButton.setAttribute("aria-expanded","true");});
+ document.getElementById("menu-close").addEventListener("click",()=>dialog.close());
+ dialog.addEventListener("close",()=>{openButton.setAttribute("aria-expanded","false");});
+ dialog.addEventListener("click",event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
+ const navLinks=[...document.querySelectorAll(".nav-list a")];
+ const sectionIds=["overview","research","findings","quantitative","care","conclusion","references"];
+ function activeNav(id){
+  navLinks.forEach(link=>{if(link.getAttribute("href")==="#"+id)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");});
+  const name=document.getElementById(id+"-title").textContent;
+  document.getElementById("breadcrumb-current").textContent=name;
+  document.getElementById("header-current").textContent=name;
+ }
+ navLinks.forEach(link=>link.addEventListener("click",event=>{
+  const id=link.hash.slice(1),heading=document.getElementById(id+"-title");
+  const wasMobile=dialog.open;
+  if(wasMobile)dialog.close();
+  activeNav(id);
+  if(event.detail===0||wasMobile)setTimeout(()=>heading.focus({preventScroll:true}),0);
+ }));
+ const mq=window.matchMedia("(max-width: 900px)");
+ function breakpoint(){if(!mq.matches&&dialog.open)dialog.close();}
+ if(mq.addEventListener)mq.addEventListener("change",breakpoint);
+ let queued=false;
+ function trackScroll(){
+  let active=sectionIds[0];
+  for(const id of sectionIds){if(document.getElementById(id).getBoundingClientRect().top<=160)active=id;}
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-8)active=sectionIds[sectionIds.length-1];
+  activeNav(active);queued=false;
+ }
+ window.addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(trackScroll);}},{passive:true});
+ window.addEventListener("resize",trackScroll);
+ trackScroll();
+ const tip=document.getElementById("chart-tip");
+ let timer=null,current=null,suppressed=null;
+ function hideTip(){
+  tip.hidden=true;
+  if(current){
+   const desc=(current.getAttribute("aria-describedby")||"").split(" ").filter(x=>x&&x!=="chart-tip").join(" ");
+   if(desc)current.setAttribute("aria-describedby",desc);else current.removeAttribute("aria-describedby");
+  }
+  current=null;
+ }
+ function showTip(target){
+  clearTimeout(timer);
+  if(suppressed===target)return;
+  hideTip();current=target;
+  tip.textContent=target.dataset.tip;tip.hidden=false;
+  target.setAttribute("aria-describedby",((target.getAttribute("aria-describedby")||"")+" chart-tip").trim());
+  const rect=target.getBoundingClientRect();
+  const width=tip.offsetWidth,height=tip.offsetHeight;
+  tip.style.left=Math.max(16,Math.min(window.innerWidth-width-16,rect.left))+"px";
+  let top=rect.bottom+12;
+  if(top+height>window.innerHeight-16)top=rect.top-height-12;
+  tip.style.top=Math.max(16,top)+"px";
+ }
+ function scheduleHide(){clearTimeout(timer);timer=setTimeout(()=>{if(current===document.activeElement)return;hideTip();},150);}
+ document.querySelectorAll("[data-tip]").forEach(target=>{
+  target.addEventListener("pointerenter",()=>{suppressed=null;showTip(target);});
+  target.addEventListener("focus",()=>{suppressed=null;showTip(target);});
+  target.addEventListener("pointerleave",scheduleHide);
+  target.addEventListener("blur",()=>{suppressed=null;scheduleHide();});
+  target.addEventListener("click",()=>{suppressed=null;showTip(target);});
+ });
+ tip.addEventListener("pointerenter",()=>clearTimeout(timer));
+ tip.addEventListener("pointerleave",scheduleHide);
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"){suppressed=current;hideTip();}});
+ window.addEventListener("scroll",hideTip,{passive:true});
+ window.addEventListener("resize",hideTip);
+ document.getElementById("download").addEventListener("click",()=>{
+  const blob=new Blob([pristineHTML],{type:"text/html;charset=utf-8"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="index.html";document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+ });
+}
+init();
+
+</script></body></html>
